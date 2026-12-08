@@ -5,7 +5,7 @@
   "sections": [
     {"heading":"Copy the project","body":"Sign in to GitHub and use the fork link below. Give your public copy a short name, such as garden-notes."},
     {"heading":"Make it yours","body":"In your copy, edit docs/index.html. Change the title, main heading and paragraphs, then commit to main. If you prefer working locally, edit site.json, run npm test and npm run pages, then commit the updated source and docs folder together. Rebuilding replaces direct edits to the generated HTML."},
-    {"heading":"Publish for free","body":"In your repository, open Settings → Pages. Select Deploy from a branch, choose main and /docs, and save. Once deployment finishes, select Visit site. Alternatively, create a Cloudflare Pages project using Direct Upload and upload the docs folder to receive a pages.dev address."},
+    {"heading":"Publish for free","body":"In Cloudflare, open Workers & Pages, create a Worker and connect your GitHub fork. Use the Worker name from wrangler.jsonc (freeforge by default), production branch main and root directory /. Leave the build command empty and keep npx wrangler deploy as the deploy command. The Worker serves the files already in docs/. After deployment succeeds, open the workers.dev URL shown in the dashboard."},
     {"heading":"Pass it on","body":"Open the published address in a private window and check your new heading. Share both the site and your repository link. Invite someone to fork your copy, change the page and publish it under their own account."}
   ]
 }
