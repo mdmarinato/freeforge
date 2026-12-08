@@ -1,6 +1,32 @@
 export default {
   async fetch(request, env) {
-    if (new URL(request.url).pathname !== '/oracle-health') {
+    const url = new URL(request.url);
+    if (url.pathname === '/circuit2vult') {
+      url.pathname += '/';
+      return Response.redirect(url, 308);
+    }
+    if (url.pathname.startsWith('/circuit2vult/')) {
+      const origin = new URL(env.CIRCUIT_ORIGIN);
+      origin.pathname = url.pathname;
+      origin.search = url.search;
+      const headers = new Headers();
+      for (const name of ['Accept', 'Content-Type', 'X-Circuit-Preview', 'X-PDF-Intake', 'X-Raster-Review']) {
+        const value = request.headers.get(name);
+        if (value !== null) headers.set(name, value);
+      }
+      try {
+        return await fetch(origin, {
+          method: request.method,
+          headers,
+          body: request.body,
+          redirect: 'manual',
+          signal: AbortSignal.timeout(60000),
+        });
+      } catch {
+        return new Response('Circuit2DSP temporarily unavailable.\n', { status: 502 });
+      }
+    }
+    if (url.pathname !== '/oracle-health') {
       return env.ASSETS.fetch(request);
     }
 
