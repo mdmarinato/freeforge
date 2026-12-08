@@ -43,7 +43,7 @@ export function renderSite(site) {
   <main>
     <header><h1>${title}</h1><p>${description}</p></header>
     ${sections.join('\n    ')}
-    <footer><a href="https://github.com/mdmarinato/freeforge/fork">Fork freeforge on GitHub</a></footer>
+    <footer><a href="https://github.com/mdmarinato/freeforge/fork">Fork freeforge on GitHub</a> · <a href="./oracle-health">Test Oracle connection</a></footer>
   </main>
 </body>
 </html>
