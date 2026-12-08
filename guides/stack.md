@@ -97,3 +97,5 @@ The public demo covers three checks:
 | [Worker `/oracle-health`](https://freeforge.mdmarinato.workers.dev/oracle-health) | HTTP 200 and `freeforge-ok` | If the tunnel check passes, verify `ORACLE_HEALTH_URL` in the Worker deployment. |
 
 From the freeforge repository, run `python3 scripts/check_live.py` with curl installed to check both public endpoints. It reports each result and exits with an error if either check fails.
+
+For delegated maintenance, see the [agent access guide](maintenance-access.md).
