@@ -11,7 +11,7 @@ export default {
     const headers = { 'Content-Type': 'text/plain; charset=utf-8', 'Cache-Control': 'no-store' };
     try {
       const response = await fetch(env.ORACLE_HEALTH_URL, {
-        redirect: 'error',
+        redirect: 'manual',
         signal: AbortSignal.timeout(5000),
       });
       if (response.ok && (await response.text()).trim() === 'freeforge-ok') {
