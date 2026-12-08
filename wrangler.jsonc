@@ -2,5 +2,15 @@
   "name": "freeforge",
   "compatibility_date": "2026-06-01",
   "workers_dev": true,
-  "assets": { "directory": "./docs" }
+  "assets": {
+    "directory": "./docs",
+    "binding": "ASSETS",
+    "run_worker_first": [
+      "/oracle-health"
+    ]
+  },
+  "main": "src/worker.mjs",
+  "vars": {
+    "ORACLE_HEALTH_URL": "https://limitations-anyone-stays-wins.trycloudflare.com/health"
+  }
 }
