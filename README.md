@@ -16,7 +16,7 @@ Choose **1** to create a site. Edit `sites/<name>/index.html` or use **3** to op
 
 Use **9** to save and recheck a Cloudflare Pages or GitHub Pages URL. This setting stays on your computer.
 
-Choose **8** or **+** to start a new project with a Worker and VPS health service, or connect one to an existing site. [Oracle VPS tutorial](guides/stack.md)
+Choose **8** or **+** to start a new project with a Worker and VPS health service, or connect one to an existing site. The demo uses a named Cloudflare Tunnel with a DigitalPlat `.dpdns.org` hostname. [Oracle VPS tutorial](guides/stack.md) · [Live VPS check](https://freeforge.mdmarinato.workers.dev/oracle-health)
 
 ## Maintain the public guide
 
