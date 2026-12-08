@@ -6,6 +6,18 @@ Cloudflare serves your static files from public/. For GET /oracle-health, the Wo
 
 Download and extract the repository. Run `python3 freeforge.py` (Windows: `py freeforge.py`). Press Enter for English, choose **8** or **+**, then pick a new project or an existing site and name the Worker. Open the generated folder under stacks/. Edit public/index.html to customize the site. [Download source](https://github.com/mdmarinato/freeforge/archive/refs/heads/main.zip) · [Python](https://www.python.org/downloads/)
 
+## Oracle Always Free capacity
+
+| Resource | Oracle Always Free allowance |
+| --- | --- |
+| AMD `VM.Standard.E2.1.Micro` | Up to two instances. Each has 1 GB of RAM and a baseline of 1/8 OCPU, with the ability to use additional CPU resources. The freeforge demo uses one of these instances. |
+| Arm `VM.Standard.A1.Flex` | 1,500 OCPU-hours and 9,000 GB-hours of memory per month. Oracle lists this as the equivalent of 2 OCPUs and 12 GB of RAM total for Always Free tenancies. |
+| Storage | 200 GB total across boot and block volumes in the home region. Each VM's boot volume counts toward the total. |
+
+Oracle provisions Always Free compute in your home region, subject to host capacity. Check the **Always Free eligible** label and the storage allocation before creating the instance. [Oracle Always Free resources](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm)
+
+Oracle may reclaim idle instances based on seven days of CPU and network utilization (and memory utilization for A1). The systemd setup below starts the demo and tunnel when the VM boots. Always Free availability remains subject to Oracle's capacity and idle-instance policy. [Idle instance policy](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier_topic-Always_Free_Resources.htm)
+
 ## Prepare the VM
 
 Use your existing Oracle Linux VM or create an Always Free eligible instance in your home region. Check compute eligibility, boot volume limits and availability. Allow SSH from your IP. Replace KEY with your private key path and IP with the VM address. Run these commands on your computer from the generated project directory. [Oracle instances](https://cloud.oracle.com/compute/instances) · [Free Tier limits](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm)
