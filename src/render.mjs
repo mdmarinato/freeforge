@@ -43,7 +43,11 @@ export function renderSite(site) {
   <main>
     <header><h1>${title}</h1><p>${description}</p></header>
     ${sections.join('\n    ')}
-    <footer><a href="https://github.com/mdmarinato/freeforge/fork">Fork freeforge on GitHub</a> · <a href="./oracle-health">Test Oracle connection</a></footer>
+    <footer>
+      <a href="https://github.com/mdmarinato/freeforge/archive/refs/heads/main.zip">Download source</a> ·
+      <a href="https://github.com/mdmarinato/freeforge/blob/main/guides/stack.md">Oracle VPS tutorial</a> ·
+      <a href="https://freeforge.mdmarinato.workers.dev/oracle-health">Check the public VPS demo</a>
+    </footer>
   </main>
 </body>
 </html>
