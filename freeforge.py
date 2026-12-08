@@ -8,8 +8,9 @@ import subprocess
 import tempfile
 import webbrowser
 from html import escape
+from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import urlsplit
+from urllib.parse import unquote, urldefrag, urljoin, urlsplit
 from urllib.request import urlopen
 
 PAGES_DASHBOARD = "https://dash.cloudflare.com/?to=/:account/workers-and-pages"
@@ -37,11 +38,6 @@ def publish_site(folder, tr):
     owner = run("gh", "api", "user", "--jq", ".login", capture=True).strip()
     repository = f"{owner}/{folder.name}"
     url = f"https://github.com/{repository}"
-    print(tr("Destino público", "Public destination"), url)
-    print(tr("Arquivos selecionados", "Selected files"), "index.html, README.md")
-    if input(tr("Publicar? [s/N] › ", "Publish? [y/N] › ")).strip().lower() not in ("y", "s"):
-        return
-
     if not (folder / ".git").exists():
         run("git", "init", "-b", "main")
     root = Path(run("git", "rev-parse", "--show-toplevel", capture=True).strip())
@@ -54,11 +50,16 @@ def publish_site(folder, tr):
             print(tr("O destino de origin difere do projeto selecionado.",
                      "The origin destination differs from the selected project."))
             return
-    files = ["index.html", "README.md"]
-    run("git", "add", "--", *files)
-    changed = run("git", "diff", "--cached", "--name-only", "--", *files, capture=True)
-    if changed:
-        run("git", "commit", "--only", "-m", "Update freeforge site", "--", *files)
+    changes = run("git", "status", "--short", "--untracked-files=all", capture=True)
+    print(tr("Destino público", "Public destination"), url)
+    print(tr("Alterações na pasta do site", "Changes in the site folder"))
+    print(changes.rstrip() or tr("Nenhuma alteração local.", "No local changes."))
+    if input(tr("Publicar? [s/N] › ", "Publish? [y/N] › ")).strip().lower() not in ("y", "s"):
+        return
+    if changes:
+        run("git", "add", "-A", "--", ".")
+        if run("git", "diff", "--cached", "--name-only", capture=True):
+            run("git", "commit", "-m", "Update freeforge site")
     if "origin" not in remotes:
         run("gh", "repo", "create", repository, "--public", "--source=.", "--remote=origin")
     run("git", "push", "origin", "HEAD:main")
@@ -123,19 +124,65 @@ def published_site(page, tr):
     check_deployment(page, url, tr)
 
 
+class PageAssets(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.sources = {}
+
+    def handle_starttag(self, tag, attrs):
+        attributes = dict(attrs)
+        if tag == "link" and set((attributes.get("rel") or "").lower().split()) & {
+            "stylesheet", "icon", "modulepreload",
+        }:
+            source = attributes.get("href")
+        elif tag in ("script", "img", "source", "audio", "video", "track"):
+            source = attributes.get("src")
+        else:
+            return
+        if source and source.strip():
+            self.sources[source.strip()] = None
+
+
+def check_assets(page, html, public_url, tr):
+    parser = PageAssets()
+    parser.feed(html.decode("utf-8-sig", errors="replace"))
+    root = page.parent.resolve()
+    failed = False
+    for source in parser.sources:
+        parts = urlsplit(source)
+        if parts.scheme or parts.netloc or not parts.path or source.startswith("//"):
+            continue
+        local = (root / unquote(parts.path).lstrip("/")).resolve()
+        if not local.is_relative_to(root):
+            continue
+        target = urldefrag(urljoin(public_url, source))[0]
+        try:
+            expected = local.read_bytes()
+            with urlopen(target, timeout=15) as response:
+                if response.status == 200 and response.read(len(expected) + 1) == expected:
+                    continue
+        except (OSError, ValueError):
+            pass
+        print(tr("Recurso ausente ou diferente", "Missing or different asset"), source)
+        failed = True
+    return not failed
+
+
 def check_deployment(page, url, tr):
     expected = page.read_bytes()
     try:
         with urlopen(url, timeout=15) as response:
             matches = response.status == 200 and response.read(len(expected) + 1) == expected
+            public_url = response.geturl()
     except (OSError, ValueError):
         print(tr("Página indisponível. Confira o deploy e tente novamente.", "Page unavailable. Check the deployment and try again."))
         return
-    if matches:
-        print(tr("HTML publicado confere com o arquivo local.", "Published HTML matches the local file."), url)
-    else:
+    if not matches:
         print(tr("O conteúdo recebido difere do index.html local. Confira o commit publicado.",
                  "The response differs from the local index.html. Check the deployed commit."))
+    elif check_assets(page, expected, public_url, tr):
+        print(tr("O HTML e os recursos locais verificados conferem.",
+                 "Published HTML and checked local assets match."), public_url)
 
 
 def write_page(path, title, content):
