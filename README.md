@@ -2,6 +2,10 @@
 
 FreeForge is a lightweight toolkit for deploying static websites on free hosting tiers. Version 0.1.0 generates a single page from a JSON file using Node.js without external dependencies.
 
+## Assistente de publicação
+
+Na pasta do projeto, execute `python3 freeforge.py` (no Windows, `py freeforge.py`). Escolha as etapas por número. O cadastro é feito no GitHub. Cole apenas a URL pública da sua cópia no terminal. O assistente mantém o projeto selecionado durante a sessão.
+
 ## Build and preview
 
 Use Node.js 22 or newer. Python 3 is optional for local preview.
