@@ -1,10 +1,10 @@
 # Optional Oracle VPS setup
 
-Cloudflare serves your static files from public/. For GET /oracle-health, the Worker requests /health through an outbound HTTPS tunnel to your Oracle VM. GitHub can store your source. The static site runs independently of the VM.
+The demo serves static files from `public/`. The Worker calls the Oracle VM over an outbound Cloudflare Tunnel when someone requests `GET /oracle-health`. The static site runs independently of the VM.
 
 ## Generate the project on your computer
 
-Download and extract the repository. Run `python3 freeforge.py` (Windows: `py freeforge.py`). Press Enter for English, choose **8** or **+**, then pick a new project or an existing site and name the Worker. Open the generated folder under stacks/. Edit public/index.html to customize the site. [Download source](https://github.com/mdmarinato/freeforge/archive/refs/heads/main.zip) · [Python](https://www.python.org/downloads/)
+Download and extract the repository. Run `python3 freeforge.py` (Windows: `py freeforge.py`). Press Enter for English, choose **8** or **+**, then pick a new project or an existing site and name the Worker. Open the generated folder under `stacks/` and edit `public/index.html`. [Download source](https://github.com/mdmarinato/freeforge/archive/refs/heads/main.zip) · [Python](https://www.python.org/downloads/)
 
 ## Oracle Always Free capacity
 
@@ -20,7 +20,7 @@ Oracle may reclaim idle instances based on seven days of CPU and network utiliza
 
 ## Prepare the VM
 
-Use your existing Oracle Linux VM or create an Always Free eligible instance in your home region. Check compute eligibility, boot volume limits and availability. Allow SSH from your IP. Replace KEY with your private key path and IP with the VM address. Run these commands on your computer from the generated project directory. [Oracle instances](https://cloud.oracle.com/compute/instances) · [Free Tier limits](https://docs.oracle.com/en-us/iaas/Content/FreeTier/freetier.htm)
+Use an Oracle Linux VM and allow SSH from your IP. From the generated project folder, replace `KEY` with your private key path and `IP` with the VM address. [Oracle instances](https://cloud.oracle.com/compute/instances)
 
 ```sh
 ssh -i KEY opc@IP "mkdir -p ~/freeforge"
@@ -78,7 +78,7 @@ npx wrangler deploy
 
 Open the published workers.dev URL and click **Check VPS**, or choose **3** in setup_stack.py and enter the Worker URL. Expect freeforge-ok. For a 502, repeat check **1** on the VM and **2** on your computer. If the tunnel URL changed, deploy again before repeating check **3**.
 
-## Verify the named tunnel after a reboot
+## Verify the deployment
 
 Check both services before and after a planned VM reboot. Repeat the public `/health` and Worker `/oracle-health` checks at their existing addresses.
 
@@ -87,3 +87,13 @@ systemctl is-enabled freeforge-health cloudflared
 systemctl is-active freeforge-health cloudflared
 curl -fsS http://127.0.0.1:8000/health
 ```
+
+The public demo covers three checks:
+
+| Check | Expected result | Where to look if it fails |
+| --- | --- | --- |
+| VM loopback `/health` | HTTP 200 and `freeforge-ok` | Check `freeforge-health` and its journal with `sudo journalctl -u freeforge-health -b -n 30 --no-pager`. |
+| [Tunnel HTTPS `/health`](https://health.mdmarinato.dpdns.org/health) | HTTP 200 and `freeforge-ok` | Check the named tunnel connector and its published route to `http://127.0.0.1:8000`. |
+| [Worker `/oracle-health`](https://freeforge.mdmarinato.workers.dev/oracle-health) | HTTP 200 and `freeforge-ok` | If the tunnel check passes, verify `ORACLE_HEALTH_URL` in the Worker deployment. |
+
+From the freeforge repository, run `python3 scripts/check_live.py` with curl installed to check both public endpoints. It reports each result and exits with an error if either check fails.

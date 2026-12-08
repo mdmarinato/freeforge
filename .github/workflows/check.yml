@@ -13,3 +13,4 @@ jobs:
       - run: npm test
       - run: npm run pages && git diff --exit-code -- docs
       - run: python3 -m py_compile freeforge.py templates/setup_stack.py
+      - run: python3 -m unittest discover -s test -p "test_*.py"
