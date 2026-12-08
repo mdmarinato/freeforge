@@ -1,12 +1,11 @@
 {
-  "lang": "pt-BR",
-  "title": "FreeForge · Publique seu primeiro site gratuito",
-  "description": "Esta página é também o molde. Faça uma cópia, escreva sobre algo seu e publique no endereço gratuito que o GitHub oferece a repositórios públicos.",
+  "lang": "en",
+  "title": "Publish your own freeforge site",
+  "description": "This guide is also a working template. Copy it, write your first page and share a free web address so someone else can do the same.",
   "sections": [
-    {"heading":"1. Faça uma cópia sua","body":"Entre no GitHub com uma conta gratuita. Abra github.com/mdmarinato/freeforge e clique em Fork → Create fork. Escolha um nome curto, como horta-do-bairro. Sua cópia terá os arquivos desta página e um histórico próprio."},
-    {"heading":"2. Escreva a primeira página","body":"Para começar só pelo navegador, abra docs/index.html na sua cópia e clique no lápis. Troque o texto entre <title> e </title> e entre <h1> e </h1> pelo nome do projeto. Edite os parágrafos entre <p> e </p>. Por exemplo, conte onde fica a horta e quando acontece o próximo mutirão. Salve com Commit changes na branch main."},
-    {"heading":"3. Coloque no ar","body":"No seu repositório, abra Settings → Pages. Em Source, escolha Deploy from a branch. Selecione main e /docs e clique em Save. Quando a publicação terminar, clique em Visit site. O endereço segue o formato https://SEU-USUARIO.github.io/NOME-DO-REPOSITORIO/."},
-    {"heading":"4. Confira e passe adiante","body":"Abra o endereço em uma janela anônima e confira se aparece o título que você escreveu. Compartilhe a página e o endereço do seu repositório. Outra pessoa pode usar Fork na sua cópia e repetir o processo. Para conectar os sites, inclua na sua página um link para o projeto que serviu de ponto de partida."},
-    {"heading":"Prefere editar no computador?","body":"Clone sua cópia, abra site.json e edite os campos title, description e sections. Com Node.js 22 ou superior, rode npm test e depois npm run pages. Esse comando recria docs/index.html e docs/style.css a partir do modelo. Salve e envie as mudanças em site.json e docs para a main. Use esse fluxo quando quiser manter o conteúdo no JSON, pois gerar novamente substitui edições diretas no HTML."}
+    {"heading":"Copy the project","body":"Sign in to GitHub and use the fork link below. Give your public copy a short name, such as garden-notes."},
+    {"heading":"Make it yours","body":"In your copy, edit docs/index.html. Change the title, main heading and paragraphs, then commit to main. If you prefer working locally, edit site.json, run npm test and npm run pages, then commit the updated source and docs folder together. Rebuilding replaces direct edits to the generated HTML."},
+    {"heading":"Publish for free","body":"In your repository, open Settings → Pages. Select Deploy from a branch, choose main and /docs, and save. Once deployment finishes, select Visit site. Alternatively, create a Cloudflare Pages project using Direct Upload and upload the docs folder to receive a pages.dev address."},
+    {"heading":"Pass it on","body":"Open the published address in a private window and check your new heading. Share both the site and your repository link. Invite someone to fork your copy, change the page and publish it under their own account."}
   ]
 }

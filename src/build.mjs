@@ -11,6 +11,6 @@ try {
   await writeFile(new URL('index.html', output), html);
   console.log('Built dist/index.html and dist/style.css');
 } catch (error) {
-  console.error(`FreeForge: ${error.message}`);
+  console.error(`freeforge: ${error.message}`);
   process.exitCode = 1;
 }

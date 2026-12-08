@@ -1,28 +1,31 @@
-# FreeForge
+# freeforge
 
-FreeForge is a lightweight toolkit for deploying static websites on free hosting tiers. Version 0.1.0 generates a single page from a JSON file using Node.js without external dependencies.
+freeforge helps one person publish a free static site that teaches the next person how to make their own. The proof of concept succeeds when a second person can follow the public guide, publish an independent copy, and update it at the same address.
 
-## Assistente de publicação
+## Run it locally
 
-Na pasta do projeto, execute `python3 freeforge.py` (no Windows, `py freeforge.py`). Escolha as etapas por número. O cadastro é feito no GitHub. Cole apenas a URL pública da sua cópia no terminal. O assistente mantém o projeto selecionado durante a sessão.
+Run `python3 freeforge.py` (Windows: `py freeforge.py`). The numbered menu creates, lists, edits, and opens HTML sites under `sites/` in the current directory. Set `EDITOR` to choose your editor. English is the project language. Brazilian Portuguese is an optional language for terminal interactions. Generated files use English.
 
-## Build and preview
+The guide itself lives in `site.json`. With Node.js 22 or newer, run `npm test` and `npm run pages` to rebuild `dist/` and the checked-in `docs/` copy. Use `npm run preview` to serve `dist/` locally. The deployed site needs only HTML and CSS.
 
-Use Node.js 22 or newer. Python 3 is optional for local preview.
+## Delivery plan
 
-1. Edit `site.json`. Set the page language (`lang`, such as `pt-BR`), title, description, and an ordered `sections` array. Each section has a `heading` and `body`. Use an empty array for a page with no sections.
-2. Run `npm run build` to generate `dist/index.html` and `dist/style.css`. Content from the JSON file is rendered as plain text.
-3. Run `npm run preview` and visit `http://localhost:3000` to check the page.
-4. Upload `dist/` to a static host, or configure its build command as `npm run build` and its publish directory as `dist`.
+| Step | Deliverable | Completion check |
+| --- | --- | --- |
+| 1. Local HTML | A Python standard-library CLI creates a site and opens it for editing and preview. | Edit the heading and reopen the page. Available today. |
+| 2. GitHub | From the CLI, create a repository for a selected site and push its files. Use GitHub Actions for automated checks. | A fresh clone contains the same site and passes its checks. |
+| 3. Cloudflare Pages | Connect the repository to Pages and publish on its free pages.dev subdomain. | A push updates the public page at the same URL. A second person repeats the guide in their own account. |
+| 4. Oracle Cloud | For dynamic projects, provision one Always Free VM manually, then configure SSH and Docker. Check current regional capacity, quotas and idle-instance policies before provisioning. | The CLI reports VM status. Static sites stay available independently. |
+| 5. Dynamic deployment | Deploy Python or Rust services to the VM. Add restart, status, backup and restore operations. Use Cloudflare DNS and HTTPS for a domain the owner controls. | Reach the service over HTTPS and restore a working backup. |
 
-Run `npm test` to check rendering, HTML escaping, and input validation.
+Today the CLI guides manual Cloudflare uploads. The checked-in guide also supports GitHub Pages from main/docs. For account setup, give the user a direct provider link, explain the action and request only the public identifier needed to continue. Keep credentials in the provider's authorization flow.
 
-## Project references
+Start with plain HTML. Add Astro or Vite templates when a project needs a build step. Choose Rust for backends where measured CPU or memory use warrants it. Budget database storage, traffic and compute separately. After the replication test succeeds, consider an opt-in directory with each site's public URL and source repository.
 
-[Plait](https://github.com/devashishdxt/plait) inspired composing the page from sections and escaping text by default. [litehtml-rs](https://github.com/franzos/litehtml-rs) would be relevant for generating image previews from HTML. [lit-html-rs](https://github.com/richardanaya/lit-html-rs) illustrates DOM updates from WebAssembly, which could be relevant for an interactive editor. FreeForge uses its own renderer in this release.
+### Push a local site to GitHub
 
-## Publicação do guia
+Install Git and the [GitHub CLI](https://cli.github.com/), set your Git commit name and email, and run `gh auth login` followed by `gh auth setup-git`. Choose option 6 and select your site. Review its public destination before confirming. freeforge commits the generated HTML and README, creates a public repository named after the site folder on first use, and pushes to main. Later runs update the same repository. Use a new folder name if a different repository already owns that name. GitHub Actions checks the freeforge toolkit on pushes and pull requests.
 
-Rode `npm run pages` para atualizar os arquivos em `docs/`. GitHub Pages usa a pasta /docs da branch main.
+### Connect Cloudflare Pages
 
-Para depois: diretório voluntário dos sites criados, com endereço público e link para o projeto de origem.
+After option 6, use option 7 to connect the selected repository through the Cloudflare dashboard. Create a Git-integrated Pages project with production branch `main`. For a generated site, use the repository root as output with no build command. For the toolkit repository itself, use `npm run build` and output `dist`. Paste the production HTTPS pages.dev URL into the panel to compare its HTML with the selected site's local index.html. After an edit, push again with option 6 and repeat the check when deployment finishes. The GitHub authorization takes place in Cloudflare.
