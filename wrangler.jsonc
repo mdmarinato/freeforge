@@ -6,11 +6,14 @@
     "directory": "./docs",
     "binding": "ASSETS",
     "run_worker_first": [
-      "/oracle-health"
+      "/oracle-health",
+      "/circuit2vult",
+      "/circuit2vult/*"
     ]
   },
   "main": "src/worker.mjs",
   "vars": {
+    "CIRCUIT_ORIGIN": "https://circuit-origin.mdmarinato.dpdns.org",
     "ORACLE_HEALTH_URL": "https://health.mdmarinato.dpdns.org/health"
   }
 }
