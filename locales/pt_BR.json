@@ -1,0 +1,5 @@
+{
+  "menu": "1. Alterar idioma\n0. Sair",
+  "invalid": "Opção inválida.",
+  "save_error": "Falha ao salvar a preferência de idioma."
+}

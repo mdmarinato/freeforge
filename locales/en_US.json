@@ -1,0 +1,5 @@
+{
+  "menu": "1. Change language\n0. Exit",
+  "invalid": "Invalid option.",
+  "save_error": "Could not save the language preference."
+}
