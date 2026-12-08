@@ -43,7 +43,7 @@ export function renderSite(site) {
   <main>
     <header><h1>${title}</h1><p>${description}</p></header>
     ${sections.join('\n    ')}
-    <footer><a href="https://github.com/mdmarinato/freeforge/fork">Criar minha cópia do FreeForge</a></footer>
+    <footer><a href="https://github.com/mdmarinato/freeforge/fork">Fork freeforge on GitHub</a></footer>
   </main>
 </body>
 </html>

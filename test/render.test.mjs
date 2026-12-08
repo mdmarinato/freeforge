@@ -4,18 +4,18 @@ import { renderSite } from '../src/render.mjs';
 
 test('renders the configured sections in order with a relative stylesheet', () => {
   const html = renderSite({
-    lang: 'pt-BR',
-    title: 'FreeForge',
-    description: 'Meu site',
+    lang: 'en-GB',
+    title: 'freeforge',
+    description: 'My site',
     sections: [
-      { heading: 'Primeira seção', body: 'Olá!' },
-      { heading: 'Segunda seção', body: 'Até logo!' },
+      { heading: 'First section', body: 'Hello!' },
+      { heading: 'Second section', body: 'Goodbye!' },
     ],
   });
 
-  assert.match(html, /<html lang="pt-BR">/);
+  assert.match(html, /<html lang="en-GB">/);
   assert.match(html, /href="\.\/style\.css"/);
-  assert.match(html, /<h2>Primeira seção<\/h2><p>Olá!<\/p>[\s\S]+<h2>Segunda seção<\/h2>/);
+  assert.match(html, /<h2>First section<\/h2><p>Hello!<\/p>[\s\S]+<h2>Second section<\/h2>/);
 });
 
 test('escapes values in HTML text and attributes', () => {
@@ -37,7 +37,7 @@ test('escapes values in HTML text and attributes', () => {
 test('reports the field when a section is invalid', () => {
   assert.throws(() => renderSite({
     lang: 'en',
-    title: 'FreeForge',
+    title: 'freeforge',
     description: 'Example',
     sections: [{ heading: 'Example', body: 42 }],
   }), /sections\[0\]\.body must be a non-empty string/);
