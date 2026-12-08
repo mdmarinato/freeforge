@@ -1,9 +1,15 @@
+import io
 import json
 import subprocess
 import sys
 import tempfile
 import unittest
 from pathlib import Path
+from contextlib import redirect_stdout
+from unittest.mock import call, patch
+from urllib.error import HTTPError
+
+import freeforge
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -47,3 +53,71 @@ class FreeforgeCLI(unittest.TestCase):
         self.assertTrue((stack / "setup_stack.py").is_file())
         guide = (stack / "README.md").read_text(encoding="utf-8")
         self.assertIn("Connect your existing site (garden)", guide)
+
+
+class Publishing(unittest.TestCase):
+    def setUp(self):
+        workspace = tempfile.TemporaryDirectory()
+        self.addCleanup(workspace.cleanup)
+        self.folder = Path(workspace.name) / "garden"
+        self.folder.mkdir()
+
+    def test_publish_commits_assets_and_respects_gitignore(self):
+        (self.folder / "index.html").write_text("<h1>Garden</h1>", encoding="utf-8")
+        (self.folder / "style.css").write_text("main { color: green; }", encoding="utf-8")
+        (self.folder / ".gitignore").write_text("private.txt\n", encoding="utf-8")
+        (self.folder / "private.txt").write_text("local settings", encoding="utf-8")
+        run = subprocess.run
+
+        def mock_remote(args, **kwargs):
+            if args[0] == "gh" or args[:2] == ("git", "push"):
+                return subprocess.CompletedProcess(args, 0, stdout="tester\n")
+            if args[:2] == ("git", "commit"):
+                args = ("git", "-c", "user.name=Test", "-c", "user.email=test@example.com", *args[1:])
+            return run(args, **kwargs)
+
+        with patch("freeforge.subprocess.run", side_effect=mock_remote), patch("builtins.input", return_value="y"):
+            with redirect_stdout(io.StringIO()) as output:
+                freeforge.publish_site(self.folder, lambda pt, en: en)
+
+        files = subprocess.check_output(
+            ["git", "ls-tree", "--name-only", "HEAD"], cwd=self.folder, text=True,
+        ).splitlines()
+        self.assertEqual(files, [".gitignore", "index.html", "style.css"])
+        self.assertIn("style.css", output.getvalue())
+
+        (self.folder / "style.css").unlink()
+        with patch("freeforge.subprocess.run", side_effect=mock_remote), patch("builtins.input", return_value="y"):
+            with redirect_stdout(io.StringIO()):
+                freeforge.publish_site(self.folder, lambda pt, en: en)
+        files = subprocess.check_output(
+            ["git", "ls-tree", "--name-only", "HEAD"], cwd=self.folder, text=True,
+        ).splitlines()
+        self.assertEqual(files, [".gitignore", "index.html"])
+
+    def test_check_flags_missing_css_even_when_html_matches(self):
+        page = self.folder / "index.html"
+        html = b'<link rel="stylesheet" href="style.css?v=1"><script src="https://cdn.example.com/app.js"></script>'
+        page.write_bytes(html)
+        css = b"main { color: green; }"
+        (self.folder / "style.css").write_bytes(css)
+
+        class Response(io.BytesIO):
+            status = 200
+
+            def geturl(self):
+                return "https://example.github.io/garden/"
+
+        url = "https://example.github.io/garden/"
+        asset_url = url + "style.css?v=1"
+        cases = [
+            (HTTPError(asset_url, 404, "Not Found", None, None), "Missing or different asset"),
+            (Response(css), "Published HTML and checked local assets match."),
+        ]
+        for asset, expected in cases:
+            with self.subTest(expected=expected):
+                with patch("freeforge.urlopen", side_effect=[Response(html), asset]) as fetch:
+                    with redirect_stdout(io.StringIO()) as output:
+                        freeforge.check_deployment(page, url, lambda pt, en: en)
+                self.assertIn(expected, output.getvalue())
+                self.assertEqual(fetch.call_args_list, [call(url, timeout=15), call(asset_url, timeout=15)])
