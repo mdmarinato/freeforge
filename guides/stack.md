@@ -93,7 +93,7 @@ The public demo covers three checks:
 | Check | Expected result | Where to look if it fails |
 | --- | --- | --- |
 | VM loopback `/health` | HTTP 200 and `freeforge-ok` | Check `freeforge-health` and its journal with `sudo journalctl -u freeforge-health -b -n 30 --no-pager`. |
-| [Tunnel HTTPS `/health`](https://health.mdmarinato.dpdns.org/health) | HTTP 200 and `freeforge-ok` | Check the named tunnel connector and its published route to `http://127.0.0.1:8000`. |
+| [Tunnel HTTPS `/health`](https://health.mdmarinato.dpdns.org/health) | HTTP 200 and `freeforge-ok` | Cloudflare error 1033 means no healthy connector is available. Check `cloudflared` on the VM and the tunnel status in Cloudflare. For a connected tunnel, check the route to `http://127.0.0.1:8000`. |
 | [Worker `/oracle-health`](https://freeforge.mdmarinato.workers.dev/oracle-health) | HTTP 200 and `freeforge-ok` | If the tunnel check passes, verify `ORACLE_HEALTH_URL` in the Worker deployment. |
 
 From the freeforge repository, run `python3 scripts/check_live.py` with curl installed to check both public endpoints. It reports each result and exits with an error if either check fails.
