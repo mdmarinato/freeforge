@@ -56,6 +56,15 @@ npx wrangler deploy
 
 Open the published workers.dev URL and click **Check VPS**, or choose **3** in setup_stack.py and enter the Worker URL. Expect freeforge-ok. For a 502, repeat check **1** on the VM and **2** on your computer. If the tunnel URL changed, deploy again before repeating check **3**.
 
+## Optional domain pilot
+
+If you lack a domain, try a name such as `freeforge-demo.dpdns.org` through [DigitalPlat FreeDomain](https://dash.domain.digitalplat.org/). This is a candidate for the named tunnel setup. Confirm the name's availability, any registration or renewal charges, and the Cloudflare Free plan's eligibility for the exact name before registering. [DigitalPlat registration guide](https://github.com/DigitalPlatDev/FreeDomain/blob/main/documents/tutorial/platform/1.2-domain-registration.md)
+
+1. In Cloudflare, add the full name as a zone and copy the two Cloudflare nameservers.
+2. In DigitalPlat, register the name using those nameservers. Wait for the Cloudflare zone to become **Active**.
+3. Follow the named tunnel instructions below. Create a public hostname such as `health.freeforge-demo.dpdns.org` and point the Worker at its HTTPS `/health` endpoint.
+4. Confirm `freeforge-ok` through the Worker, then repeat the test at the same Worker URL after a VM reboot.
+
 ## Keep the demo running after a reboot
 
 This path uses a named tunnel and a hostname in a domain you manage in Cloudflare. Stop the foreground demo processes before binding the same port. On Oracle Linux, install the health file and systemd unit from the backend folder you copied to the VM.
