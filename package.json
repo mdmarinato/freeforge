@@ -1,6 +1,6 @@
 {
   "name": "freeforge",
-  "version": "0.1.1",
+  "version": "1.0.1",
   "private": true,
   "type": "module",
   "engines": {
@@ -10,6 +10,6 @@
     "build": "node src/build.mjs",
     "test": "node --test",
     "preview": "python3 -m http.server 3000 --bind 127.0.0.1 --directory dist",
-    "pages": "npm run build && node --input-type=module -e \"import { mkdirSync, copyFileSync } from 'node:fs'; mkdirSync('docs', {recursive:true}); for (const file of ['index.html','style.css']) copyFileSync('dist/'+file,'docs/'+file)\""
+    "pages": "node src/build.mjs --pages"
   }
 }

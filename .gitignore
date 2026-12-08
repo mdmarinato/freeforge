@@ -4,3 +4,7 @@
 /sites/
 
 __pycache__/
+
+/stacks/
+
+/.freeforge/

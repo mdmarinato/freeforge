@@ -1,0 +1,13 @@
+[Unit]
+Description=freeforge demo health endpoint
+
+[Service]
+Type=simple
+DynamicUser=yes
+ExecStart=/usr/bin/python3 -m http.server 8000 --bind 127.0.0.1 --directory /opt/freeforge-health
+Restart=on-failure
+RestartSec=2
+NoNewPrivileges=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,11 +1,19 @@
 {
   "lang": "en",
-  "title": "Publish your own freeforge site",
-  "description": "This guide is also a working template. Copy it, write your first page and share a free web address so someone else can do the same.",
+  "title": "Publish your site with freeforge",
+  "description": "Create an HTML site and publish it on Cloudflare Pages.",
   "sections": [
-    {"heading":"Copy the project","body":"Sign in to GitHub and use the fork link below. Give your public copy a short name, such as garden-notes."},
-    {"heading":"Make it yours","body":"In your copy, edit docs/index.html. Change the title, main heading and paragraphs, then commit to main. If you prefer working locally, edit site.json, run npm test and npm run pages, then commit the updated source and docs folder together. Rebuilding replaces direct edits to the generated HTML."},
-    {"heading":"Publish for free","body":"In Cloudflare, open Workers & Pages, create a Worker and connect your GitHub fork. Use the Worker name from wrangler.jsonc (freeforge by default), production branch main and root directory /. Leave the build command empty and keep npx wrangler deploy as the deploy command. The Worker serves the files already in docs/. After deployment succeeds, open the workers.dev URL shown in the dashboard."},
-    {"heading":"Pass it on","body":"Open the published address in a private window and check your new heading. Share both the site and your repository link. Invite someone to fork your copy, change the page and publish it under their own account."}
+    {
+      "heading": "Create your site",
+      "body": "Download the source and run python3 freeforge.py (py freeforge.py on Windows). Choose option 1 to create a site. Edit its index.html and use option 4 to open it in your browser."
+    },
+    {
+      "heading": "Publish your site",
+      "body": "Choose option 5 for Cloudflare Pages Direct Upload or GitHub Pages instructions. For Cloudflare Pages with automatic updates from GitHub, push your site with option 6 and connect it with option 7. Use option 9 to save and recheck the public URL."
+    },
+    {
+      "heading": "Add an Oracle VPS",
+      "body": "Choose option 8 or + to create a Worker, VPS health service and setup assistant for a new or existing site."
+    }
   ]
 }

@@ -3,18 +3,21 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="This guide is also a working template. Copy it, write your first page and share a free web address so someone else can do the same.">
-  <title>Publish your own freeforge site</title>
+  <meta name="description" content="Create an HTML site and publish it on Cloudflare Pages.">
+  <title>Publish your site with freeforge</title>
   <link rel="stylesheet" href="./style.css">
 </head>
 <body>
   <main>
-    <header><h1>Publish your own freeforge site</h1><p>This guide is also a working template. Copy it, write your first page and share a free web address so someone else can do the same.</p></header>
-    <section><h2>Copy the project</h2><p>Sign in to GitHub and use the fork link below. Give your public copy a short name, such as garden-notes.</p></section>
-    <section><h2>Make it yours</h2><p>In your copy, edit docs/index.html. Change the title, main heading and paragraphs, then commit to main. If you prefer working locally, edit site.json, run npm test and npm run pages, then commit the updated source and docs folder together. Rebuilding replaces direct edits to the generated HTML.</p></section>
-    <section><h2>Publish for free</h2><p>In Cloudflare, open Workers &amp; Pages, create a Worker and connect your GitHub fork. Use the Worker name from wrangler.jsonc (freeforge by default), production branch main and root directory /. Leave the build command empty and keep npx wrangler deploy as the deploy command. The Worker serves the files already in docs/. After deployment succeeds, open the workers.dev URL shown in the dashboard.</p></section>
-    <section><h2>Pass it on</h2><p>Open the published address in a private window and check your new heading. Share both the site and your repository link. Invite someone to fork your copy, change the page and publish it under their own account.</p></section>
-    <footer><a href="https://github.com/mdmarinato/freeforge/fork">Fork freeforge on GitHub</a> · <a href="./oracle-health">Test Oracle connection</a></footer>
+    <header><h1>Publish your site with freeforge</h1><p>Create an HTML site and publish it on Cloudflare Pages.</p></header>
+    <section><h2>Create your site</h2><p>Download the source and run python3 freeforge.py (py freeforge.py on Windows). Choose option 1 to create a site. Edit its index.html and use option 4 to open it in your browser.</p></section>
+    <section><h2>Publish your site</h2><p>Choose option 5 for Cloudflare Pages Direct Upload or GitHub Pages instructions. For Cloudflare Pages with automatic updates from GitHub, push your site with option 6 and connect it with option 7. Use option 9 to save and recheck the public URL.</p></section>
+    <section><h2>Add an Oracle VPS</h2><p>Choose option 8 or + to create a Worker, VPS health service and setup assistant for a new or existing site.</p></section>
+    <footer>
+      <a href="https://github.com/mdmarinato/freeforge/archive/refs/heads/main.zip">Download source</a> ·
+      <a href="https://github.com/mdmarinato/freeforge/blob/main/guides/stack.md">Oracle VPS tutorial</a> ·
+      <a href="https://freeforge.mdmarinato.workers.dev/oracle-health">Check the public VPS demo</a>
+    </footer>
   </main>
 </body>
 </html>
