@@ -97,3 +97,46 @@ The public demo covers three checks:
 | [Worker `/oracle-health`](https://freeforge.mdmarinato.workers.dev/oracle-health) | HTTP 200 and `freeforge-ok` | If the tunnel check passes, verify `ORACLE_HEALTH_URL` in the Worker deployment. |
 
 From the freeforge repository, run `python3 scripts/check_live.py` with curl installed to check both public endpoints. It reports each result and exits with an error if either check fails.
+
+For delegated maintenance, see the [agent access guide](maintenance-access.md).
+
+## Diagnose an intermittent VPS outage
+
+Collect evidence before rebooting. Compare the direct tunnel and Worker with `python3 scripts/check_live.py`. A tunnel 1033 and Worker 502 at the same time as an SSH timeout narrow the investigation to the VM, its network or the connector. An OCI `Running` state describes the instance lifecycle. It does not test the guest or its services.
+
+| Symptom | Next check |
+| --- | --- |
+| SSH times out or is refused before authentication | Verify the current public IP and subnet rules. For a private comparison, select **Ephemeral private network setup** in Oracle Cloud Shell and connect to the VM's private IP. |
+| Public and private SSH time out | Run the OCI Network Path Analyzer for the Cloud Shell's private source IP and the VM's TCP port 22 in both directions. **Reachable** confirms the configured network path. Check the guest listener and firewall separately. |
+| Run Command shows no response | Check agent permissions and state. Open a serial console from the instance's **OS Management → Console connections**. |
+| Serial console shows a login prompt | The guest is responding on the serial console. Use a local account credential if one is configured. If reboot is needed, keep the serial tab open and reboot from the instance's **Actions** menu in a second tab. |
+| `dnf` stalls or exits and a package is missing | Check for kernel OOM events before retrying. On the 1 GiB demo VM, the kernel killed `dnf` several times. Additional swap and installing one group of packages at a time allowed the installation to complete. |
+
+Once SSH returns, run these on the VM:
+
+```sh
+sudo journalctl --list-boots
+sudo journalctl -b -1 -u sshd -u cloudflared -n 100 --no-pager
+sudo journalctl -k --since '2 hours ago' --no-pager
+sudo grep -Ei 'out of memory|killed process' /var/log/messages | tail -20
+free -h
+swapon --show
+```
+
+If prior boots are missing, enable a bounded persistent journal before the next incident:
+
+```sh
+sudo install -d -m 0755 /etc/systemd/journald.conf.d
+printf '[Journal]\nStorage=persistent\nSystemMaxUse=100M\n' |
+  sudo tee /etc/systemd/journald.conf.d/60-freeforge-persistent.conf >/dev/null
+sudo systemctl restart systemd-journald
+sudo journalctl --flush
+```
+
+A scoped `systemd-run` unit can keep a long package installation running through an SSH disconnect. Follow its output with `sudo journalctl -u UNIT -f`. Confirm installation with `rpm -q` before starting another package transaction.
+
+## When to deploy the Worker again
+
+A Worker deployment updates Cloudflare code, assets and bindings. Deploy from the repository with Wrangler so the `ASSETS` binding and Worker-first route rules are applied together. The dashboard editor preview may lack the production static assets binding. Verify the published homepage and health endpoint after deploying.
+
+Changes confined to a service on the VPS can be applied by updating that service and restarting its unit. The existing Worker and Tunnel continue to serve it through the same route. A Wrangler API token is needed for an authenticated Worker deploy. Expiration of that token does not stop published code or the tunnel connector. Use a fresh scoped credential for future Worker changes.
