@@ -5,11 +5,11 @@
   "sections": [
     {
       "heading": "Create your site",
-      "body": "Download the source and run python3 freeforge.py (py freeforge.py on Windows). Choose option 1 to create a site. Edit its index.html and use option 4 to open it in your browser."
+      "body": "Download the source and run python3 freeforge.py (py freeforge.py on Windows). Use option 1 to create a site, 3 to edit it and 4 to open it."
     },
     {
       "heading": "Publish your site",
-      "body": "Choose option 5 for Cloudflare Pages Direct Upload or GitHub Pages instructions. For Cloudflare Pages with automatic updates from GitHub, push your site with option 6 and connect it with option 7. Use option 9 to save and recheck the public URL."
+      "body": "Use option 5 for direct upload to Cloudflare Pages or the GitHub Pages guide. For automatic Cloudflare Pages updates from GitHub, use 6 then 7. Option 9 saves and checks the public URL."
     },
     {
       "heading": "Add an Oracle VPS",

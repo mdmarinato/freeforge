@@ -4,7 +4,7 @@ Create an HTML site with Python and publish it on Cloudflare Pages. Add an Oracl
 
 ## Quick start
 
-Download or clone the repository and run `python3 freeforge.py` from its folder. On Windows, use `py freeforge.py`. Press Enter for English or choose **2** for Brazilian Portuguese in the terminal.
+Download and extract the source, then run `python3 freeforge.py` from its folder. On Windows, use `py freeforge.py`. Press Enter for English or choose **2** for Brazilian Portuguese. [Latest release](https://github.com/mdmarinato/freeforge/releases/latest) · [Current source](https://github.com/mdmarinato/freeforge/archive/refs/heads/main.zip)
 
 Choose **1** to create a site. Edit `sites/<name>/index.html` or use **3** to open it in your editor. Choose **4** to preview it in your browser.
 
@@ -18,8 +18,18 @@ Use **9** to save and recheck a Cloudflare Pages or GitHub Pages URL. This setti
 
 Choose **8** or **+** to start a new project with a Worker and VPS health service, or connect one to an existing site. The demo uses a named Cloudflare Tunnel with a DigitalPlat `.dpdns.org` hostname. [Oracle VPS tutorial](guides/stack.md) · [Live VPS check](https://freeforge.mdmarinato.workers.dev/oracle-health)
 
-## Maintain the public guide
+## Verify the project
 
-The public guide is generated from `site.json`, `src/render.mjs` and `src/style.css`. With Node.js 22 or later, run `npm test` and `npm run pages`. Use `npm run preview` to serve the static build at http://127.0.0.1:3000. Commit the generated `docs/` files with the source changes.
+With Node.js 22+ and Python 3, run the local tests and regenerate the public guide:
+
+```sh
+npm test
+python3 -m unittest discover -s test -p "test_*.py"
+npm run pages
+```
+
+The tests cover rendering, CLI project generation and Worker route behavior. Run `python3 scripts/check_live.py` with curl installed to check the deployed tunnel and Worker. Each should return HTTP 200 and `freeforge-ok`. The live check also works after a planned VM reboot. [Proof of concept and troubleshooting](guides/stack.md#verify-the-deployment)
+
+Edit the public guide text in `site.json`, the HTML in `src/render.mjs` and the styles in `src/style.css`. Use `npm run preview` and open http://127.0.0.1:3000. Commit the regenerated `docs/` alongside the source changes.
 
 [Public guide](https://freeforge.mdmarinato.workers.dev/) · [Roadmap](guides/roadmap.md)
