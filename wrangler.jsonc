@@ -11,6 +11,6 @@
   },
   "main": "src/worker.mjs",
   "vars": {
-    "ORACLE_HEALTH_URL": "https://limitations-anyone-stays-wins.trycloudflare.com/health"
+    "ORACLE_HEALTH_URL": "https://health.mdmarinato.dpdns.org/health"
   }
 }

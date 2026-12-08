@@ -28,18 +28,40 @@ scp -i KEY -r backend setup_stack.py opc@IP:~/freeforge/
 ssh -i KEY opc@IP
 ```
 
-## Start and test the service on the VM
+## Choose a tunnel
+
+Install cloudflared for your VM architecture. Use amd64 for x86_64 or arm64 for aarch64. [Cloudflare downloads](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/)
+
+### Named tunnel with a stable hostname
+
+Use a domain managed in Cloudflare. The freeforge demo uses `mdmarinato.dpdns.org` from DigitalPlat FreeDomain. A `.dpdns.org` name is an option for a demo. Check availability, registration and renewal terms for your own name. Review the expiry date in the dashboard before relying on the address long term. [DigitalPlat dashboard](https://dash.domain.digitalplat.org/) · [Registration guide](https://github.com/DigitalPlatDev/FreeDomain/blob/main/documents/tutorial/platform/1.2-domain-registration.md)
+
+1. Add the full domain name as a Cloudflare DNS zone on the Free plan.
+2. Set the two assigned Cloudflare nameservers in DigitalPlat under **DNS → Nameservers**. Wait for the Cloudflare zone to become **Active**.
+
+In the SSH session on the VM, install and enable the health service. Stop any foreground test server already bound to port 8000 first.
+
+```sh
+cd ~/freeforge/backend
+sudo install -Dm644 health /opt/freeforge-health/health
+sudo install -Dm644 freeforge-health.service /etc/systemd/system/freeforge-health.service
+sudo systemctl daemon-reload
+sudo systemctl enable --now freeforge-health
+curl -fsS --retry 5 --retry-connrefused http://127.0.0.1:8000/health
+```
+
+3. In Cloudflare, create a remotely managed tunnel. On the VM, run the service-install command from the dashboard. Use the installed system binary, such as `/usr/local/bin/cloudflared`, when needed. Keep the token private.
+4. When the connector is healthy, add a published application route with subdomain `health`, path regex `^/health$`, and service URL `http://127.0.0.1:8000`. The connector and Python service share the VM's loopback interface. Clients use HTTPS to reach the public hostname.
+5. Open `https://health.<your-domain>/health` and expect `freeforge-ok`. The demo's tested address is [health.mdmarinato.dpdns.org/health](https://health.mdmarinato.dpdns.org/health). [Cloudflare tunnel setup](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/create-remote-tunnel/)
+
+### Quick Tunnel for a temporary demo
+
+Start the health server in one SSH session and the tunnel in another. Keep both processes running. Use the printed HTTPS address in the deployment step below. The address can change when the tunnel restarts. [Quick Tunnels](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/trycloudflare/)
 
 ```sh
 cd ~/freeforge/backend
 python3 -m http.server 8000 --bind 127.0.0.1
 ```
-
-Open a second SSH session. Run `python3 ~/freeforge/setup_stack.py`, select your language and choose **1**. Expect HTTP 200 and freeforge-ok. Choose **0** to return to the shell.
-
-## Start the tunnel on the VM
-
-Install cloudflared for your architecture (amd64 for x86_64 or arm64 for aarch64). Run the command below and copy the printed HTTPS address. Keep both processes running during the demo. Quick Tunnel URLs can change after a restart. For persistent use, configure a named tunnel with a stable hostname and manage both services on the VM. [Downloads](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/downloads/) · [Quick Tunnels](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/do-more-with-tunnels/trycloudflare/)
 
 ```sh
 cloudflared tunnel --url http://127.0.0.1:8000
@@ -56,31 +78,9 @@ npx wrangler deploy
 
 Open the published workers.dev URL and click **Check VPS**, or choose **3** in setup_stack.py and enter the Worker URL. Expect freeforge-ok. For a 502, repeat check **1** on the VM and **2** on your computer. If the tunnel URL changed, deploy again before repeating check **3**.
 
-## Optional domain pilot
+## Verify the named tunnel after a reboot
 
-If you lack a domain, try a name such as `freeforge-demo.dpdns.org` through [DigitalPlat FreeDomain](https://dash.domain.digitalplat.org/). This is a candidate for the named tunnel setup. Confirm the name's availability, any registration or renewal charges, and the Cloudflare Free plan's eligibility for the exact name before registering. [DigitalPlat registration guide](https://github.com/DigitalPlatDev/FreeDomain/blob/main/documents/tutorial/platform/1.2-domain-registration.md)
-
-1. In Cloudflare, add the full name as a zone and copy the two Cloudflare nameservers.
-2. In DigitalPlat, register the name using those nameservers. Wait for the Cloudflare zone to become **Active**.
-3. Follow the named tunnel instructions below. Create a public hostname such as `health.freeforge-demo.dpdns.org` and point the Worker at its HTTPS `/health` endpoint.
-4. Confirm `freeforge-ok` through the Worker, then repeat the test at the same Worker URL after a VM reboot.
-
-## Keep the demo running after a reboot
-
-This path uses a named tunnel and a hostname in a domain you manage in Cloudflare. Stop the foreground demo processes before binding the same port. On Oracle Linux, install the health file and systemd unit from the backend folder you copied to the VM.
-
-```sh
-cd ~/freeforge/backend
-sudo install -Dm644 health /opt/freeforge-health/health
-sudo install -Dm644 freeforge-health.service /etc/systemd/system/freeforge-health.service
-sudo systemctl daemon-reload
-sudo systemctl enable --now freeforge-health
-curl -fsS http://127.0.0.1:8000/health
-```
-
-In Cloudflare, create a remotely managed tunnel and choose Linux for the connector. On the VM, run the service-install command shown in the dashboard. Keep the connector token private. Add a published application route for your hostname with service type HTTP and URL `127.0.0.1:8000`. Use the resulting HTTPS hostname in setup_stack.py option **2**, redeploy the Worker and verify with option **3**. [Cloudflare tunnel setup](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/get-started/create-remote-tunnel/)
-
-On the VM, confirm both services are enabled and active. Reboot the demo VM at a convenient time, reconnect, then repeat the checks below. Finally, verify the public tunnel and run option **3** again from your computer.
+Check both services before and after a planned VM reboot. Repeat the public `/health` and Worker `/oracle-health` checks at their existing addresses.
 
 ```sh
 systemctl is-enabled freeforge-health cloudflared
