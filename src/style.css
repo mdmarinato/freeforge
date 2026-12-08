@@ -1,0 +1,25 @@
+:root {
+  color-scheme: light dark;
+  font-family: system-ui, sans-serif;
+  line-height: 1.6;
+}
+
+main {
+  max-width: 42rem;
+  margin: 4rem auto;
+  padding-inline: 1.25rem;
+}
+
+header {
+  border-block-end: 1px solid;
+  padding-block-end: 1.5rem;
+}
+
+h1,
+h2 {
+  line-height: 1.2;
+}
+
+section p {
+  white-space: pre-wrap;
+}
