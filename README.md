@@ -21,7 +21,7 @@ npm run pages
 
 The tests cover rendering, CLI project generation and Worker route behavior. Run `python3 scripts/check_live.py` with curl installed to check the deployed tunnel and Worker. Each should return HTTP 200 and `freeforge-ok`. The live check also works after a planned VM reboot. [Proof of concept and troubleshooting](guides/stack.md#verify-the-deployment)
 
-Edit the public guide text in `site.json`, the HTML in `src/render.mjs` and the styles in `src/style.css`. Use `npm run preview` and open http://127.0.0.1:3000. Commit the regenerated `docs/` alongside the source changes.
+Edit the public guide text in `site.json`, the HTML in `src/render.mjs` and the styles in `src/style.css`. Run `npm run preview` to build the guide and serve it locally, then open http://127.0.0.1:3000. Commit the regenerated `docs/` alongside the source changes.
 
 [Public guide](https://freeforge.mdmarinato.workers.dev/) · [Roadmap](guides/roadmap.md)
 
