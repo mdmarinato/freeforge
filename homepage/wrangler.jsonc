@@ -1,0 +1,11 @@
+{
+  "name": "mdmarinato-home",
+  "compatibility_date": "2026-06-01",
+  "workers_dev": false,
+  "assets": {
+    "directory": "./public"
+  },
+  "routes": [
+    { "pattern": "mdmarinato.dpdns.org", "custom_domain": true }
+  ]
+}
