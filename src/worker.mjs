@@ -1,13 +1,16 @@
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
+    const circuitDomain = url.hostname === 'circuit2dsp.mdmarinato.dpdns.org';
     if (url.pathname === '/circuit2vult') {
       url.pathname += '/';
       return Response.redirect(url, 308);
     }
-    if (url.pathname.startsWith('/circuit2vult/')) {
+    if (circuitDomain || url.pathname.startsWith('/circuit2vult/')) {
       const origin = new URL(env.CIRCUIT_ORIGIN);
-      origin.pathname = url.pathname;
+      // The tunnel serves the existing mount, while Studio uses same-origin URLs.
+      origin.pathname = url.pathname.startsWith('/circuit2vult/')
+        ? url.pathname : '/circuit2vult' + url.pathname;
       origin.search = url.search;
       const headers = new Headers();
       for (const name of ['Accept', 'Content-Type', 'X-Circuit-Preview', 'X-PDF-Intake', 'X-Raster-Review']) {

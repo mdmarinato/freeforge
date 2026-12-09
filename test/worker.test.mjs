@@ -45,3 +45,35 @@ test('the health route returns a non-cacheable error for an unexpected body', as
   assert.equal(result.status, 502);
   assert.equal(result.headers.get('Cache-Control'), 'no-store');
 });
+
+test('the Circuit2DSP domain serves Studio at the root through the existing tunnel mount', async (t) => {
+  const upstream = t.mock.method(globalThis, 'fetch', async () => new Response('Studio'));
+  const env = { CIRCUIT_ORIGIN: 'https://origin.example.org' };
+  const response = await worker.fetch(new Request('https://circuit2dsp.mdmarinato.dpdns.org/?view=studio'), env);
+  assert.equal(await response.text(), 'Studio');
+  assert.equal(upstream.mock.calls[0].arguments[0].href, 'https://origin.example.org/circuit2vult/?view=studio');
+});
+
+test('Circuit2DSP POST requests on both hosts keep the origin URL, body and review headers', async (t) => {
+  const upstream = t.mock.method(globalThis, 'fetch', async () => new Response('proposal'));
+  const env = { CIRCUIT_ORIGIN: 'https://origin.example.org' };
+  const urls = [
+    'https://circuit2dsp.mdmarinato.dpdns.org/raster-proposal',
+    'https://freeforge.mdmarinato.workers.dev/circuit2vult/raster-proposal',
+  ];
+  for (const [index, url] of urls.entries()) {
+    const request = new Request(url + '?mode=review', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/pdf', 'X-Raster-Review': 'annotation' },
+      body: 'scan',
+    });
+    const response = await worker.fetch(request, env);
+    assert.equal(await response.text(), 'proposal');
+    const [destination, options] = upstream.mock.calls[index].arguments;
+    assert.equal(destination.href, 'https://origin.example.org/circuit2vult/raster-proposal?mode=review');
+    assert.equal(options.method, 'POST');
+    assert.equal(options.headers.get('Content-Type'), 'application/pdf');
+    assert.equal(options.headers.get('X-Raster-Review'), 'annotation');
+    assert.equal(options.body, request.body);
+  }
+});
