@@ -14,5 +14,11 @@
   "vars": {
     "CIRCUIT_ORIGIN": "https://circuit-origin.mdmarinato.dpdns.org",
     "ORACLE_HEALTH_URL": "https://health.mdmarinato.dpdns.org/health"
+  },
+  "previews": {
+    "vars": {
+      "CIRCUIT_ORIGIN": "https://circuit-origin.invalid",
+      "ORACLE_HEALTH_URL": "https://oracle-health.invalid/health"
+    }
   }
 }

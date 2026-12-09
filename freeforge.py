@@ -219,6 +219,7 @@ def create_stack(name, existing=None):
     config = json.loads((source / "wrangler.jsonc").read_text(encoding="utf-8"))
     config.update(name=name, main="worker.mjs", vars={"ORACLE_HEALTH_URL": ""})
     config.pop("routes", None)
+    config.pop("previews", None)
     config["assets"].update(directory="./public", run_worker_first=["/oracle-health", "/circuit2vult", "/circuit2vult/*"])
     (folder / "wrangler.jsonc").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
     guide = (source / "guides/stack.md").read_text(encoding="utf-8")
