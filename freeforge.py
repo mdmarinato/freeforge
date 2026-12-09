@@ -220,7 +220,9 @@ def create_stack(name, existing=None):
     config.update(name=name, main="worker.mjs", vars={"ORACLE_HEALTH_URL": ""})
     config["assets"]["directory"] = "./public"
     (folder / "wrangler.jsonc").write_text(json.dumps(config, indent=2) + "\n", encoding="utf-8")
-    shutil.copyfile(source / "guides/stack.md", folder / "README.md")
+    guide = (source / "guides/stack.md").read_text(encoding="utf-8")
+    (folder / "README.md").write_text(guide.replace("(../LICENSE)", "(LICENSE)"), encoding="utf-8")
+    shutil.copyfile(source / "LICENSE", folder / "LICENSE")
     if existing:
         with (folder / "README.md").open("a", encoding="utf-8") as guide:
             guide.write(
@@ -299,11 +301,13 @@ def main():
                     continue
                 folder = root / name
                 folder.mkdir(parents=True)
+                shutil.copyfile(Path(__file__).resolve().with_name("LICENSE"), folder / "LICENSE")
                 page = folder / "index.html"
                 write_page(page, "My first website", "<p>Edit this page to tell your story.</p>")
                 (folder / "README.md").write_text(
                     f"# {name}\n\nOpen index.html in your browser. To publish, upload this folder using "
-                    f"Cloudflare Pages Direct Upload.\n\n{PAGES_DASHBOARD}\n",
+                    f"Cloudflare Pages Direct Upload.\n\n{PAGES_DASHBOARD}\n\n"
+                    "The freeforge starter template is MIT-licensed. See [LICENSE](LICENSE).\n",
                     encoding="utf-8",
                 )
                 print(page)

@@ -34,6 +34,7 @@ class FreeforgeCLI(unittest.TestCase):
         self.assertIn("1. garden", output)
         page = self.workspace / "sites/garden/index.html"
         self.assertIn('<html lang="en">', page.read_text(encoding="utf-8"))
+        self.assertEqual(page.with_name("LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
         self.assertFalse((self.workspace / "stacks").exists())
 
     def test_add_oracle_project_to_existing_site(self):
@@ -45,6 +46,7 @@ class FreeforgeCLI(unittest.TestCase):
 
         stack = self.workspace / "stacks/garden-vps"
         self.assertEqual(page.read_bytes(), original)
+        self.assertEqual((stack / "LICENSE").read_bytes(), (ROOT / "LICENSE").read_bytes())
         settings = json.loads((stack / "wrangler.jsonc").read_text(encoding="utf-8"))
         self.assertEqual(settings["vars"]["ORACLE_HEALTH_URL"], "")
         self.assertEqual(settings["assets"]["directory"], "./public")
