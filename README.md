@@ -25,6 +25,8 @@ Edit the public guide text in `site.json`, the HTML in `src/render.mjs` and the 
 
 [Public guide](https://freeforge.mdmarinato.workers.dev/) · [Roadmap](guides/roadmap.md)
 
-## Attribution and use
+## License and attribution
+
+freeforge and its starter templates use the MIT License. You may modify, publish and sell projects based on them. Keep the MIT notice with copies or substantial portions of the template. Generated projects include a copy of the notice. Your own content and third-party assets retain their respective terms. [MIT License](LICENSE)
 
 freeforge is maintained by [mdmarinato](https://github.com/mdmarinato). The publishing guides cover services operated by GitHub, Cloudflare, Oracle and DigitalPlat. Each provider sets its own terms and free-tier limits.

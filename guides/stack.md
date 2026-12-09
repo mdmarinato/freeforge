@@ -140,3 +140,7 @@ A scoped `systemd-run` unit can keep a long package installation running through
 A Worker deployment updates Cloudflare code, assets and bindings. Deploy from the repository with Wrangler so the `ASSETS` binding and Worker-first route rules are applied together. The dashboard editor preview may lack the production static assets binding. Verify the published homepage and health endpoint after deploying.
 
 Changes confined to a service on the VPS can be applied by updating that service and restarting its unit. The existing Worker and Tunnel continue to serve it through the same route. A Wrangler API token is needed for an authenticated Worker deploy. Expiration of that token does not stop published code or the tunnel connector. Use a fresh scoped credential for future Worker changes.
+
+## Template license
+
+You may modify, publish and sell projects based on this freeforge template under the MIT License. Keep the notice with copies or substantial portions of the template. Your own content and third-party assets retain their respective terms. [MIT License](../LICENSE)
