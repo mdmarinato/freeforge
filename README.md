@@ -6,19 +6,8 @@ Create an HTML site with Python and publish it on Cloudflare Pages. Add an Oracl
 
 Download and extract the source, then run `python3 freeforge.py` from its folder. On Windows, use `py freeforge.py`. Press Enter for English or choose **2** for Brazilian Portuguese. [Latest release](https://github.com/mdmarinato/freeforge/releases/latest) · [Current source](https://github.com/mdmarinato/freeforge/archive/refs/heads/main.zip)
 
-Choose **1** to create a site. Edit `sites/<name>/index.html` or use **3** to open it in your editor. Choose **4** to preview it in your browser.
-
-| To publish with | Use |
-| --- | --- |
-| Cloudflare Pages Direct Upload | **5** for instructions, then upload the site folder. |
-| Cloudflare Pages from GitHub | **6** to push the site files, then **7** to connect the repository and check the deployment. Option **6** requires Git, GitHub CLI and `gh auth login`. |
-| GitHub Pages | **6** to push, then **5** for the GitHub Pages instructions. |
-
-Option **6** previews the files changed in the site folder and respects its Git ignore rules. Use **9** to save a deployment URL locally and compare the published HTML and directly linked local assets.
-
-Choose **8** or **+** to connect a Worker and Oracle VPS to a site.
-
-[Oracle VPS setup](guides/stack.md) · [Troubleshooting](guides/stack.md#diagnose-an-intermittent-vps-outage) · [Maintenance access](guides/maintenance-access.md) · [Live VPS check](https://freeforge.mdmarinato.workers.dev/oracle-health)
+- **Publish an HTML site.** Choose **1** to create a site and **4** to preview it. [Publishing options](guides/publish.md)
+- **Connect an Oracle VPS.** Choose **8** or **+** to set up the Worker and tunnel workflow. [VPS setup](guides/stack.md) · [Troubleshooting](guides/stack.md#diagnose-an-intermittent-vps-outage) · [Maintenance access](guides/maintenance-access.md) · [Live VPS check](https://freeforge.mdmarinato.workers.dev/oracle-health)
 
 ## Verify and contribute
 
