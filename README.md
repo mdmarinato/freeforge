@@ -1,32 +1,32 @@
 # freeforge
 
-Create an HTML site with Python and publish it on Cloudflare Pages. Add an Oracle VPS through Cloudflare Workers and Tunnel when you need a backend.
+[![Build and tests](https://github.com/mdmarinato/freeforge/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/mdmarinato/freeforge/actions/workflows/check.yml)
+[![Public guide and VPS](https://github.com/mdmarinato/freeforge/actions/workflows/live.yml/badge.svg?branch=main)](https://github.com/mdmarinato/freeforge/actions/workflows/live.yml)
+
+Create an HTML site with Python, preview it locally and publish it on Cloudflare Pages or GitHub Pages. Add an Oracle VPS through Cloudflare Workers and Tunnel when you need a backend.
+
+**[Open the freeforge guide](https://freeforge.mdmarinato.workers.dev/)** · **[Download freeforge 1.0.6](https://github.com/mdmarinato/freeforge/releases/download/v1.0.6/freeforge-1.0.6.zip)**
+
+[Install and verify](guides/install.md) · [Publishing options](guides/publish.md) · [Build and test](guides/build.md) · [Release notes](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.6)
 
 ## Quick start
 
-Download and extract the source, then run `python3 freeforge.py` from its folder. On Windows, use `py freeforge.py`. Press Enter for English or choose **2** for Brazilian Portuguese. [Latest release](https://github.com/mdmarinato/freeforge/releases/latest) · [Current source](https://github.com/mdmarinato/freeforge/archive/refs/heads/main.zip)
+1. Extract the download. Open a terminal in the extracted folder and run `python3 freeforge.py` or `py freeforge.py` on Windows.
+2. Press Enter for English or choose **2** for Português do Brasil. Choose **1** to create a site.
+3. Edit `sites/<name>/index.html`, choose **4** to preview it and **5** for publishing instructions.
 
-- **Publish an HTML site.** Choose **1** to create a site and **4** to preview it. [Publishing options](guides/publish.md)
-- **Connect an Oracle VPS.** Choose **8** or **+** to set up the Worker and tunnel workflow. [VPS setup](guides/stack.md) · [Troubleshooting](guides/stack.md#diagnose-an-intermittent-vps-outage) · [Maintenance access](guides/maintenance-access.md) · [Live VPS check](https://freeforge.mdmarinato.workers.dev/oracle-health)
+[Publish from GitHub](guides/publish.md) · [Connect an Oracle VPS](guides/stack.md) · [Check a deployment](guides/stack.md#verify-the-deployment)
 
 ## Verify and contribute
 
-With Node.js 22+ and Python 3, run the local tests and regenerate the public guide:
+[Changelog](CHANGELOG.md) · [Roadmap](guides/roadmap.md) · [Contributing](.github/CONTRIBUTING.md)
 
-```sh
-npm test
-python3 -m unittest discover -s test -p "test_*.py"
-npm run pages
-```
+[Live VPS check](https://freeforge.mdmarinato.workers.dev/oracle-health) · [Troubleshooting](guides/stack.md#diagnose-an-intermittent-vps-outage) · [Maintenance access](guides/maintenance-access.md)
 
-The tests cover rendering, CLI project generation and Worker route behavior. Run `python3 scripts/check_live.py` with curl installed to check the deployed tunnel and Worker. Each should return HTTP 200 and `freeforge-ok`. The live check also works after a planned VM reboot. [Proof of concept and troubleshooting](guides/stack.md#verify-the-deployment)
+## Support
 
-Edit the public guide text in `site.json`, the HTML in `src/render.mjs` and the styles in `src/style.css`. Use `npm run preview` and open http://127.0.0.1:3000. Commit the regenerated `docs/` alongside the source changes.
+[Report a bug](https://github.com/mdmarinato/freeforge/issues/new) · [Security and privacy](.github/SECURITY.md) · [Documentation](guides/README.md)
 
-[Public guide](https://freeforge.mdmarinato.workers.dev/) · [Roadmap](guides/roadmap.md)
+## Attribution and use
 
-## License and attribution
-
-freeforge and its starter templates use the MIT License. You may modify, publish and sell projects based on them. Keep the MIT notice with copies or substantial portions of the template. Generated projects include a copy of the notice. Your own content and third-party assets retain their respective terms. [MIT License](LICENSE)
-
-freeforge is maintained by [mdmarinato](https://github.com/mdmarinato). The publishing guides cover services operated by GitHub, Cloudflare, Oracle and DigitalPlat. Each provider sets its own terms and free-tier limits.
+freeforge and its starter templates are maintained by [mdmarinato](https://github.com/mdmarinato) under the [MIT license](LICENSE). Keep the notice when redistributing copies or substantial portions. Your content, third-party assets and hosting services retain their own terms.

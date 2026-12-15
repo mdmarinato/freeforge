@@ -16,6 +16,8 @@ Option **6** previews the files changed in the site folder and respects its Git 
 
 Workers Builds checks a Git revision. The public site and `/oracle-health` are served by the last successful Worker deployment, which can also come from a manual Wrangler deploy.
 
+The [Circuit2DSP deployment](https://github.com/mdmarinato/freeforge/pull/20) is one example. A manual deployment served both Studio URLs even though a separate build check failed. Verify the active deployment before changing the tunnel.
+
 1. Open the failing **Workers Builds: freeforge** check on GitHub. In Cloudflare, open the build log and identify the first error and the command that produced it.
 2. Compare **Settings → Build** with the repository. The root directory must contain `wrangler.jsonc`, and the Worker name is `freeforge`. The Worker serves the committed `docs/` directory.
 3. Run `npx wrangler@4 deploy --dry-run` from the repository root to check local bundling. Use `python3 scripts/check_live.py` to verify the deployed Worker and tunnel separately.

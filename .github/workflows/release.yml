@@ -1,0 +1,34 @@
+name: Publish release
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  checks:
+    uses: ./.github/workflows/check.yml
+  publish:
+    needs: checks
+    runs-on: ubuntu-24.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify tag and package the tested revision
+        run: |
+          git merge-base --is-ancestor HEAD origin/main
+          test "$GITHUB_REF_NAME" = "v$(python3 -c 'import json; print(json.load(open("package.json"))["version"])')"
+          bash scripts/package.sh release
+      - name: Publish packages and checksums
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="downloads/$GITHUB_REF_NAME/README.md"
+          test -s "$notes"
+          gh release create "$GITHUB_REF_NAME" release/* --verify-tag \
+            --title "freeforge ${GITHUB_REF_NAME#v}" --notes-file "$notes"

@@ -1,0 +1,12 @@
+# Contributing to freeforge
+
+Start a focused branch from `main`. Describe the behavior, reproduction steps and testing in the pull request. Keep the CLI prompts in English and Brazilian Portuguese. Use synthetic project names and remove credentials, account details and private paths from examples.
+
+Follow [Build and test](../guides/build.md). Include a regression test for behavior changes. Keep generated workspaces out of Git. Edit the public guide at its source and include the regenerated files under `docs/`. The homepage and guide are deployed separately.
+
+## Publish a release
+
+1. Update `package.json`, the README links, [installation instructions](../guides/install.md), [changelog](../CHANGELOG.md) and `downloads/vX.Y.Z/README.md`. Use absolute links in the release notes so GitHub can render them outside the repository.
+2. Run the checks and merge the reviewed change. Confirm that both the main build and the live checks pass. Tag the tested main commit with the matching `vX.Y.Z` and push that tag.
+3. The [release workflow](workflows/release.yml) repeats the checks, builds both packages from the tag, verifies their contents and publishes the files with SHA-256 hashes.
+4. Download the published assets into an empty directory with `gh release download vX.Y.Z`. Run `sha256sum -c SHA256SUMS.txt` and save the verified checksum file next to the release notes in a follow-up pull request. Keep published tags and assets immutable.
