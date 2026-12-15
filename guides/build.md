@@ -2,7 +2,7 @@
 
 [Home](../README.md) · [Documentation](README.md)
 
-Use Node.js 22 or newer, npm and Python 3. Run these commands at the repository root.
+Use a Git checkout with Node.js 22 or newer, npm and Python 3. Run these commands at the repository root.
 
 ```sh
 npm test

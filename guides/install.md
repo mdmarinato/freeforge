@@ -10,7 +10,7 @@ From [release 1.0.6](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.6
 - macOS — run `shasum -a 256 freeforge-1.0.6.zip`.
 - Windows PowerShell — run `Get-FileHash freeforge-1.0.6.zip -Algorithm SHA256`.
 
-Use the filename you downloaded. Compare its hash with the matching line in the checksum file. Stop if it differs.
+Use the filename you downloaded. Compare its hash with the matching line in the checksum file. Stop if it differs. A [copy of the checksums](../downloads/v1.0.6/SHA256SUMS.txt) is also in the repository.
 
 ## Start locally
 

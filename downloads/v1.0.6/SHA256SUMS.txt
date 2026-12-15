@@ -1,0 +1,2 @@
+be62ba884a2ff8f02efbc59b115efec8fc5c95e4d559895ce5d227d86196deed  freeforge-1.0.6.zip
+f2ad6e994a5b273d5843732f632265a90d229aceb6ad4c3b05148fd66cf91fae  freeforge-1.0.6.tar.gz

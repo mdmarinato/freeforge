@@ -2,13 +2,13 @@
 
 [Public guide](https://freeforge.mdmarinato.workers.dev/) · [Install and verify](guides/install.md) · [Roadmap](guides/roadmap.md)
 
-## 1.0.6
+## 1.0.6 · 2026-12-15
 
 - Rebuild the guide before local preview. Verify the guide, Worker and tunnel on a schedule.
 - Support the Circuit2DSP custom domain and forward selected resistance values to both Studio endpoints. Keep the personal homepage separate from the guide.
 - Publish tested ZIP and tar.gz packages with checksums. Add installation, contribution and security guides.
 
-[Release notes](downloads/v1.0.6/README.md) · [Downloads](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.6)
+[Release notes](downloads/v1.0.6/README.md) · [Checksums](downloads/v1.0.6/SHA256SUMS.txt) · [Downloads](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.6)
 
 ## [1.0.5](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.5) · 2026-12-09
 
