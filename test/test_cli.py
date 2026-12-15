@@ -51,6 +51,7 @@ class FreeforgeCLI(unittest.TestCase):
         self.assertEqual(settings["vars"]["ORACLE_HEALTH_URL"], "")
         self.assertEqual(settings["assets"]["directory"], "./public")
         self.assertNotIn("routes", settings)
+        self.assertNotIn("previews", settings)
         self.assertEqual((stack / "backend/health").read_text(encoding="utf-8"), "freeforge-ok\n")
         self.assertTrue((stack / "backend/freeforge-health.service").is_file())
         self.assertTrue((stack / "setup_stack.py").is_file())
