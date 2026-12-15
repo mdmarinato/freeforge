@@ -1,0 +1,72 @@
+"""Check local inline Markdown links and heading anchors."""
+
+from functools import cache
+import json
+from pathlib import Path
+import re
+import subprocess
+from urllib.parse import unquote, urlsplit
+
+
+root = Path(__file__).resolve().parents[1]
+tracked = subprocess.check_output(["git", "ls-files", "-z"], cwd=root)
+files = [root / name for name in tracked.decode().split("\0") if name]
+links = re.compile(r"\]\(<?([^\s)>]*)")
+repo_url = "https://github.com/mdmarinato/freeforge/blob/main/"
+errors = []
+
+
+def markdown_prose(path):
+    return re.sub(r"(?ms)^ *```[^\n]*\n.*?^ *```[^\n]*", "", path.read_text())
+
+
+@cache
+def heading_anchors(path):
+    anchors = set()
+    for heading in re.findall(r"(?m)^#{1,6}\s+(.+)$", markdown_prose(path)):
+        slug = re.sub(r"[^\w\- ]", "", heading.lower()).replace(" ", "-")
+        anchor = slug
+        suffix = 0
+        while anchor in anchors:
+            suffix += 1
+            anchor = f"{slug}-{suffix}"
+        anchors.add(anchor)
+    return anchors
+
+
+for source in sorted(path for path in files if path.suffix == ".md" and path.is_file()):
+    prose = markdown_prose(source)
+    for link in links.findall(prose):
+        if not link:
+            errors.append(f"{source.relative_to(root)}: empty link")
+            continue
+        # GitHub renders release notes outside the repository, so guide URLs are absolute.
+        target = urlsplit("/" + link[len(repo_url):] if link.startswith(repo_url) else link)
+        if target.scheme or target.netloc:
+            continue
+        path = unquote(target.path)
+        destination = source.parent / path if path else source
+        if path.startswith("/"):
+            destination = root / path.lstrip("/")
+        if not destination.exists() or (
+            target.fragment and destination.suffix.lower() == ".md"
+            and unquote(target.fragment) not in heading_anchors(destination.resolve())
+        ):
+            errors.append(f"{source.relative_to(root)}: {link}")
+
+if errors:
+    raise SystemExit("Missing local references:\n" + "\n".join(errors))
+print("Local Markdown links verified.")
+
+
+version = json.loads((root / "package.json").read_text())["version"]
+tag = "v" + version
+notes = (root / "downloads" / tag / "README.md").read_text()
+readme = (root / "README.md").read_text()
+base = f"https://github.com/mdmarinato/freeforge/releases/download/{tag}/"
+for filename in (f"freeforge-{version}.zip", f"freeforge-{version}.tar.gz", "SHA256SUMS.txt"):
+    if base + filename not in notes:
+        raise SystemExit(f"Missing release link for {filename}")
+if base + f"freeforge-{version}.zip" not in readme or f"/releases/tag/{tag}" not in readme:
+    raise SystemExit(f"Update README links to {tag}")
+print(f"Release links match {tag}.")

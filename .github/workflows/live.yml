@@ -1,0 +1,25 @@
+name: Public guide and VPS
+on:
+  schedule:
+    - cron: '4,19,34,49 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Verify guide, tunnel and Worker
+        run: |
+          if ! python3 scripts/check_live.py; then
+            sleep 10
+            python3 scripts/check_live.py
+          fi

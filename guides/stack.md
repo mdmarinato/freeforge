@@ -96,7 +96,7 @@ The public demo covers three checks:
 | [Tunnel HTTPS `/health`](https://health.mdmarinato.dpdns.org/health) | HTTP 200 and `freeforge-ok` | Cloudflare error 1033 means no healthy connector is available. Check `cloudflared` on the VM and the tunnel status in Cloudflare. For a connected tunnel, check the route to `http://127.0.0.1:8000`. |
 | [Worker `/oracle-health`](https://freeforge.mdmarinato.workers.dev/oracle-health) | HTTP 200 and `freeforge-ok` | If the tunnel check passes, verify `ORACLE_HEALTH_URL` in the Worker deployment. |
 
-From the freeforge repository, run `python3 scripts/check_live.py` with curl installed to check both public endpoints. It reports each result and exits with an error if either check fails.
+From the freeforge repository, run `python3 scripts/check_live.py` with curl installed to check the public guide and both health endpoints. It reports each result and exits with an error if any check fails.
 
 For delegated maintenance, see the [agent access guide](maintenance-access.md).
 

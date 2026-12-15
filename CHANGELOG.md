@@ -1,0 +1,27 @@
+# freeforge changelog
+
+[Public guide](https://freeforge.mdmarinato.workers.dev/) · [Install and verify](guides/install.md) · [Roadmap](guides/roadmap.md)
+
+## 1.0.6
+
+- Rebuild the guide before local preview. Verify the guide, Worker and tunnel on a schedule.
+- Support the Circuit2DSP custom domain and forward selected resistance values to both Studio endpoints. Keep the personal homepage separate from the guide.
+- Publish tested ZIP and tar.gz packages with checksums. Add installation, contribution and security guides.
+
+[Release notes](downloads/v1.0.6/README.md) · [Downloads](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.6)
+
+## [1.0.5](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.5) · 2026-12-09
+
+Added the MIT notice to generated sites and stacks. Documented how to distinguish a failed build from the active deployment.
+
+## [1.0.4](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.4) · 2026-12-09
+
+Separated static publishing and VPS setup instructions. Added guidance on outages, memory pressure and maintenance access.
+
+## [1.0.3](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.3) · 2026-12-08
+
+Included changes across the site folder while respecting Git ignore rules. Extended deployment checks to linked local assets.
+
+## Earlier source tags
+
+[1.0.2](https://github.com/mdmarinato/freeforge/tree/v1.0.2) · [1.0.1](https://github.com/mdmarinato/freeforge/tree/v1.0.1) · [0.1.1](https://github.com/mdmarinato/freeforge/tree/v0.1.1) · [0.1.0](https://github.com/mdmarinato/freeforge/tree/v0.1.0) · [0.0.1 beta](https://github.com/mdmarinato/freeforge/tree/v0.0.1-beta)
