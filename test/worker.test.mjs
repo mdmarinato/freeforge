@@ -77,3 +77,21 @@ test('Circuit2DSP POST requests on both hosts keep the origin URL, body and revi
     assert.equal(options.body, request.body);
   }
 });
+
+test('both Studio hosts preserve the potentiometer setting for export and analysis', async (t) => {
+  const env = { CIRCUIT_ORIGIN: 'https://origin.example.org' };
+  const upstream = t.mock.method(globalThis, 'fetch', async () => new Response('ok'));
+  for (const base of ['https://circuit2dsp.mdmarinato.dpdns.org', 'https://freeforge.mdmarinato.workers.dev/circuit2vult']) {
+    for (const [route, fraction] of [['convert', '0.5'], ['analyze', '0.75']]) {
+      await worker.fetch(new Request(base + '/' + route, {
+        method: 'POST',
+        headers: { 'X-Resistance-Fraction': fraction, Cookie: 'local=only' },
+        body: 'VR1 in a 22k',
+      }), env);
+      const [url, options] = upstream.mock.calls.at(-1).arguments;
+      assert.equal(url.pathname, '/circuit2vult/' + route);
+      assert.equal(options.headers.get('X-Resistance-Fraction'), fraction);
+      assert.equal(options.headers.has('Cookie'), false);
+    }
+  }
+});

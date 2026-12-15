@@ -13,7 +13,7 @@ export default {
         ? url.pathname : '/circuit2vult' + url.pathname;
       origin.search = url.search;
       const headers = new Headers();
-      for (const name of ['Accept', 'Content-Type', 'X-Circuit-Preview', 'X-PDF-Intake', 'X-Raster-Review']) {
+      for (const name of ['Accept', 'Content-Type', 'X-Circuit-Preview', 'X-PDF-Intake', 'X-Raster-Review', 'X-Resistance-Fraction']) {
         const value = request.headers.get(name);
         if (value !== null) headers.set(name, value);
       }
