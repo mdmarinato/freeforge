@@ -95,3 +95,18 @@ test('both Studio hosts preserve the potentiometer setting for export and analys
     }
   }
 });
+
+test('an origin outage leaves static pages available and both Studio routes recover', async t => {
+  const origin = t.mock.method(globalThis, 'fetch', async () => { throw new DOMException('timeout', 'TimeoutError'); });
+  const env = {
+    ORACLE_HEALTH_URL: 'https://example.org/health',
+    CIRCUIT_ORIGIN: 'https://example.org/',
+    ASSETS: { fetch: async () => new Response('guide') },
+  };
+  const request = path => worker.fetch(new Request('https://' + path), env);
+  const routes = ['example.net/oracle-health', 'example.net/circuit2vult/analyze', 'circuit2dsp.mdmarinato.dpdns.org/convert'];
+  for (const route of routes) assert.equal((await request(route)).status, 502);
+  assert.equal(await (await request('example.net/')).text(), 'guide');
+  origin.mock.mockImplementation(async () => new Response('freeforge-ok'));
+  for (const route of routes) assert.equal((await request(route)).status, 200);
+});
