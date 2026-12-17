@@ -185,11 +185,11 @@ def check_deployment(page, url, tr):
                  "Published HTML and checked local assets match."), public_url)
 
 
-def write_page(path, title, content):
+def write_page(path, title, content, language="en"):
     title = escape(title)
     path.write_text(
         f"""<!doctype html>
-<html lang="en">
+<html lang="{language}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -207,13 +207,14 @@ def write_page(path, title, content):
     )
 
 
-def create_stack(name, existing=None):
+def create_stack(name, existing=None, language="en"):
     source = Path(__file__).resolve().parent
     folder = Path.cwd() / "stacks" / name
     folder.mkdir(parents=True)
     (folder / "public").mkdir()
     (folder / "backend").mkdir()
-    write_page(folder / "public/index.html", name, '<a href="/oracle-health">Check VPS</a>')
+    link = "Verificar VPS" if language == "pt-BR" else "Check VPS"
+    write_page(folder / "public/index.html", name, f'<a href="/oracle-health">{link}</a>', language)
     (folder / "backend/health").write_text("freeforge-ok\n", encoding="utf-8")
     shutil.copyfile(source / "src/worker.mjs", folder / "worker.mjs")
     config = json.loads((source / "wrangler.jsonc").read_text(encoding="utf-8"))
@@ -295,7 +296,7 @@ def main():
                     print(tr("Use até 62 caracteres. Comece com letra minúscula e termine com letra ou número.",
                              "Use up to 62 characters. Start with a lowercase letter and end with a letter or digit."))
                     continue
-                print(create_stack(name, existing) / "README.md")
+                print(create_stack(name, existing, tr("pt-BR", "en")) / "README.md")
             elif choice == "1":
                 name = input(tr("Nome da pasta › ", "Folder name › ")).strip()
                 if not re.fullmatch(r"[a-z0-9][a-z0-9-]{0,62}", name):
@@ -305,12 +306,17 @@ def main():
                 folder.mkdir(parents=True)
                 shutil.copyfile(Path(__file__).resolve().with_name("LICENSE"), folder / "LICENSE")
                 page = folder / "index.html"
-                write_page(page, "My first website", "<p>Edit this page to tell your story.</p>")
+                write_page(page, tr("Meu primeiro site", "My first website"),
+                           tr("<p>Edite esta página para contar sua história.</p>",
+                              "<p>Edit this page to tell your story.</p>"), tr("pt-BR", "en"))
+                instructions = tr(
+                    "Abra index.html no navegador. Para publicar, envie esta pasta pelo Cloudflare Pages Direct Upload.",
+                    "Open index.html in your browser. To publish, upload this folder using Cloudflare Pages Direct Upload.",
+                )
+                license_note = tr("O modelo do freeforge usa a licença MIT. Consulte [LICENSE](LICENSE).",
+                                  "The freeforge starter template is MIT-licensed. See [LICENSE](LICENSE).")
                 (folder / "README.md").write_text(
-                    f"# {name}\n\nOpen index.html in your browser. To publish, upload this folder using "
-                    f"Cloudflare Pages Direct Upload.\n\n{PAGES_DASHBOARD}\n\n"
-                    "The freeforge starter template is MIT-licensed. See [LICENSE](LICENSE).\n",
-                    encoding="utf-8",
+                    f"# {name}\n\n{instructions}\n\n{PAGES_DASHBOARD}\n\n{license_note}\n", encoding="utf-8",
                 )
                 print(page)
             elif choice in ("2", "3", "4", "6", "7", "9"):

@@ -19,3 +19,9 @@ The tests cover the bilingual CLI, generated sites and stacks, rendering and Wor
 Run `python3 scripts/check_live.py` with curl installed. It checks the public guide, the tunnel and the Worker. [GitHub Actions](https://github.com/mdmarinato/freeforge/actions/workflows/live.yml) schedules the same checks every 15 minutes and retries a failed run once. A passing badge reports the last check. Runs can be delayed and short outages can go undetected.
 
 The guide is static. If the guide works but both backend checks fail, follow [VPS troubleshooting](stack.md#diagnose-an-intermittent-vps-outage). If only the Worker fails, check its binding and [deployment history](publish.md#workers-builds-fails-while-the-site-is-online). The [personal homepage](../homepage/README.md) uses a separate deployment.
+
+## Packaged CLI and recovery checks on main
+
+CI extracts the ZIP in a path containing spaces and an accent on Linux, macOS and Windows. The package test creates both languages, checks the generated page and the Portuguese starter README, serves the site over loopback and verifies an update at the same URL. A duplicate creation must leave the edited page intact.
+
+Run `python3 -m unittest discover -s test` and `npm test` locally. The Worker suite simulates an unavailable backend and verifies recovery on the same URLs for the health check and both Studio routes. The guide remains available throughout the simulation. These checks do not reboot a live VM. For an actual maintenance window follow the [stack guide](stack.md#diagnose-an-intermittent-vps-outage) and record recovery times separately.

@@ -14,7 +14,7 @@ def main():
         "Tunnel": settings["vars"]["ORACLE_HEALTH_URL"],
         "Worker": "https://freeforge.mdmarinato.workers.dev/oracle-health",
     }
-    exit_code = 0
+    failures = set()
     for label, url in endpoints.items():
         try:
             result = subprocess.run(
@@ -34,11 +34,17 @@ def main():
             print(f"{label}: HTTP 200, {marker.decode()} ({url})")
         except subprocess.CalledProcessError as error:
             print(f"{label}: {error.stderr.decode(errors='replace').strip()} ({url})", file=sys.stderr)
-            exit_code = 1
+            failures.add(label)
         except (OSError, ValueError) as error:
             print(f"{label}: {error} ({url})", file=sys.stderr)
-            exit_code = 1
-    return exit_code
+            failures.add(label)
+    if "Guide" in failures:
+        print("Check the static assets and Worker deployment.", file=sys.stderr)
+    if "Tunnel" in failures:
+        print("Check the VM health service, DNS and tunnel connector.", file=sys.stderr)
+    elif "Worker" in failures:
+        print("The tunnel replied. Check the Worker route and ORACLE_HEALTH_URL.", file=sys.stderr)
+    return int(bool(failures))
 
 
 if __name__ == "__main__":
