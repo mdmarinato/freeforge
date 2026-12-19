@@ -48,9 +48,10 @@ for source in sorted(path for path in files if path.suffix == ".md" and path.is_
         destination = source.parent / path if path else source
         if path.startswith("/"):
             destination = root / path.lstrip("/")
-        if not destination.exists() or (
+        destination = destination.resolve()
+        if not destination.is_relative_to(root) or not destination.exists() or (
             target.fragment and destination.suffix.lower() == ".md"
-            and unquote(target.fragment) not in heading_anchors(destination.resolve())
+            and unquote(target.fragment) not in heading_anchors(destination)
         ):
             errors.append(f"{source.relative_to(root)}: {link}")
 
@@ -69,4 +70,6 @@ for filename in (f"freeforge-{version}.zip", f"freeforge-{version}.tar.gz", "SHA
         raise SystemExit(f"Missing release link for {filename}")
 if base + f"freeforge-{version}.zip" not in readme or f"/releases/tag/{tag}" not in readme:
     raise SystemExit(f"Update README links to {tag}")
+if base + "SHA256SUMS.txt" not in readme:
+    raise SystemExit(f"Missing README checksum link for {tag}")
 print(f"Release links match {tag}.")

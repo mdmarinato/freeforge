@@ -2,6 +2,10 @@
 
 [Public guide](https://freeforge.mdmarinato.workers.dev/) · [Install and verify](guides/install.md) · [Roadmap](guides/roadmap.md)
 
+## Unreleased
+
+- The Worker marks Circuit2DSP upload responses and gateway failures as non-cacheable. Release and build workflows use pinned GitHub Actions.
+
 ## 1.0.6 · 2026-12-15
 
 - Rebuild the guide before local preview. Verify the guide, Worker and tunnel on a schedule.
@@ -10,11 +14,11 @@
 
 [Release notes](downloads/v1.0.6/README.md) · [Checksums](downloads/v1.0.6/SHA256SUMS.txt) · [Downloads](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.6)
 
-## [1.0.5](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.5) · 2026-12-09
+## [1.0.5](https://github.com/mdmarinato/freeforge/tree/v1.0.5) · 2026-12-09
 
 Added the MIT notice to generated sites and stacks. Documented how to distinguish a failed build from the active deployment.
 
-## [1.0.4](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.4) · 2026-12-09
+## [1.0.4](https://github.com/mdmarinato/freeforge/tree/v1.0.4) · 2026-12-09
 
 Separated static publishing and VPS setup instructions. Added guidance on outages, memory pressure and maintenance access.
 

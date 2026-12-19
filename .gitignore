@@ -8,3 +8,20 @@ __pycache__/
 /stacks/
 
 /.freeforge/
+*.py[cod]
+.venv/
+/build/
+/.wrangler/
+.dev.vars
+.dev.vars.*
+!.dev.vars.example
+
+# Keep local settings, credentials and private test files out of commits.
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+/private/
+.DS_Store
+Thumbs.db

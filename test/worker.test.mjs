@@ -110,3 +110,23 @@ test('an origin outage leaves static pages available and both Studio routes reco
   origin.mock.mockImplementation(async () => new Response('freeforge-ok'));
   for (const route of routes) assert.equal((await request(route)).status, 200);
 });
+
+test('Studio upload responses stay private on both routes, including errors', async t => {
+  const origin = t.mock.method(globalThis, 'fetch');
+  const env = { CIRCUIT_ORIGIN: 'https://origin.example' };
+  for (const url of ['https://example.com/circuit2vult/convert', 'https://circuit2dsp.mdmarinato.dpdns.org/convert']) {
+    for (const status of [200, 422, 502]) {
+      origin.mock.mockImplementation(async () => {
+        if (status === 502) throw new Error('offline');
+        return new Response('result', { status, headers: { 'Cache-Control': 'public', 'Content-Type': 'text/plain' } });
+      });
+      const response = await worker.fetch(new Request(url, { method: 'POST', body: 'example' }), env);
+      assert.equal(response.status, status);
+      assert.equal(response.headers.get('Cache-Control'), 'no-store');
+      if (status !== 502) {
+        assert.equal(response.headers.get('Content-Type'), 'text/plain');
+        assert.equal(await response.text(), 'result');
+      }
+    }
+  }
+});
