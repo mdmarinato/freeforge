@@ -7,25 +7,35 @@ Create an HTML site with Python, preview it locally and publish it on Cloudflare
 
 **[Open the freeforge guide](https://freeforge.mdmarinato.workers.dev/)** · **[Download freeforge 1.0.6](https://github.com/mdmarinato/freeforge/releases/download/v1.0.6/freeforge-1.0.6.zip)**
 
-[Install and verify](guides/install.md) · [Publishing options](guides/publish.md) · [Build and test](guides/build.md) · [Release notes](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.6)
+[Install and verify](guides/install.md) · [SHA-256](https://github.com/mdmarinato/freeforge/releases/download/v1.0.6/SHA256SUMS.txt)
 
 ## Quick start
 
 1. Extract the download. Open a terminal in the extracted folder and run `python3 freeforge.py` or `py freeforge.py` on Windows.
-2. Press Enter for English or choose **2** for Português do Brasil. Choose **1** to create a site.
+2. Press Enter for English or choose **2** for Brazilian Portuguese. Choose **1** to create a site.
 3. Edit `sites/<name>/index.html`, choose **4** to preview it and **5** for publishing instructions.
 
-[Publish from GitHub](guides/publish.md) · [Connect an Oracle VPS](guides/stack.md) · [Check a deployment](guides/stack.md#verify-the-deployment)
+## Guides
 
-## Verify and contribute
+| Task | Guide |
+| --- | --- |
+| Publish a site | [Cloudflare Pages and GitHub Pages](guides/publish.md) |
+| Add a backend | [Oracle, Tunnel and Workers](guides/stack.md) · [Maintenance access](guides/maintenance-access.md) |
+| Check a deployment | [Verification](guides/stack.md#verify-the-deployment) · [Troubleshooting](guides/stack.md#diagnose-an-intermittent-vps-outage) |
 
-[Changelog](CHANGELOG.md) · [Roadmap](guides/roadmap.md) · [Contributing](.github/CONTRIBUTING.md)
+Review the publishing directory before deployment. Keep credentials and private files outside the public site.
 
-[Live VPS check](https://freeforge.mdmarinato.workers.dev/oracle-health) · [Troubleshooting](guides/stack.md#diagnose-an-intermittent-vps-outage) · [Maintenance access](guides/maintenance-access.md)
+## Development
 
-## Support
+Run `npm test` for the guide and Worker. Run `python3 -m unittest discover -s test` for the CLI. Edit the guide in `site.json` and `src/`, then rebuild `docs/` with `npm run pages`.
 
-[Report a bug](https://github.com/mdmarinato/freeforge/issues/new) · [Security and privacy](.github/SECURITY.md) · [Documentation](guides/README.md)
+[Build and test](guides/build.md) · [All guides](guides/README.md) · [Changelog](CHANGELOG.md) · [Roadmap](guides/roadmap.md)
+
+[Current release 1.0.6](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.6) · [Historical release 1.0.3](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.3)
+
+## Support and security
+
+[Report a bug](https://github.com/mdmarinato/freeforge/issues/new?template=bug_report.md) · [Contribute](.github/CONTRIBUTING.md) · [Security and privacy](.github/SECURITY.md)
 
 ## Attribution and use
 

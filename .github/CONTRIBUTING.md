@@ -10,3 +10,5 @@ Follow [Build and test](../guides/build.md). Include a regression test for behav
 2. Run the checks and merge the reviewed change. Confirm that both the main build and the live checks pass. Tag the tested main commit with the matching `vX.Y.Z` and push that tag.
 3. The [release workflow](workflows/release.yml) repeats the checks, builds both packages from the tag, verifies their contents and publishes the files with SHA-256 hashes.
 4. Download the published assets into an empty directory with `gh release download vX.Y.Z`. Run `sha256sum -c SHA256SUMS.txt` and save the verified checksum file next to the release notes in a follow-up pull request. Keep published tags and assets immutable.
+
+Keep the first release and the latest stable release public. After verifying a new release, move the previous stable release to drafts. Preserve the tags, assets and changelog. Replace links to archived downloads with links to the corresponding source tags.

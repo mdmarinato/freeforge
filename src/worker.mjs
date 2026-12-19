@@ -18,15 +18,22 @@ export default {
         if (value !== null) headers.set(name, value);
       }
       try {
-        return await fetch(origin, {
+        const upstream = await fetch(origin, {
           method: request.method,
           headers,
           body: request.body,
           redirect: 'manual',
           signal: AbortSignal.timeout(60000),
         });
+        if (request.method !== 'POST') return upstream;
+        // Keep converted schematics private even with an older backend.
+        const result = new Response(upstream.body, upstream);
+        result.headers.set('Cache-Control', 'no-store');
+        return result;
       } catch {
-        return new Response('Circuit2DSP temporarily unavailable.\n', { status: 502 });
+        return new Response('Circuit2DSP temporarily unavailable.\n', {
+          status: 502, headers: { 'Cache-Control': 'no-store' },
+        });
       }
     }
     if (url.pathname !== '/oracle-health') {

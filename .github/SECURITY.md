@@ -1,8 +1,8 @@
 # Security and privacy
 
-Report issues against the latest [stable release](https://github.com/mdmarinato/freeforge/releases/latest). Include the version, operating system, affected feature and impact. Reproduce with a disposable site and placeholder values.
+[Verify the package](../guides/install.md#verify-the-download) before running the CLI. Report issues against the latest [stable release](https://github.com/mdmarinato/freeforge/releases/latest). Include the version, operating system, affected feature and impact. Reproduce with a disposable site and placeholder values.
 
-## Reporting a vulnerability
+## Report a security concern
 
 Use **Security → Report a vulnerability** if available. Otherwise open a [contact request](https://github.com/mdmarinato/freeforge/issues/new) asking the maintainer for a private channel. Keep vulnerability details and reproductions private until a fix is available.
 
