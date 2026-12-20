@@ -1,9 +1,13 @@
 # freeforge
 
 [![Build and tests](https://github.com/mdmarinato/freeforge/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/mdmarinato/freeforge/actions/workflows/check.yml)
+[![Latest stable release](https://img.shields.io/github/v/release/mdmarinato/freeforge?label=version)](https://github.com/mdmarinato/freeforge/releases/latest)
+[![Project license, MIT](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 [![Public guide and VPS](https://github.com/mdmarinato/freeforge/actions/workflows/live.yml/badge.svg?branch=main)](https://github.com/mdmarinato/freeforge/actions/workflows/live.yml)
 
 Create an HTML site with Python, preview it locally and publish it on Cloudflare Pages or GitHub Pages. Add an Oracle VPS through Cloudflare Workers and Tunnel when you need a backend.
+
+[Quick start](#quick-start) · [Guides](guides/README.md) · [Developer setup](guides/build.md) · [Contribute](.github/CONTRIBUTING.md) · [Security](.github/SECURITY.md)
 
 **[Open the freeforge guide](https://freeforge.mdmarinato.workers.dev/)** · **[Download freeforge 1.0.6](https://github.com/mdmarinato/freeforge/releases/download/v1.0.6/freeforge-1.0.6.zip)**
 
@@ -27,11 +31,11 @@ Review the publishing directory before deployment. Keep credentials and private 
 
 ## Development
 
-Run `npm test` for the guide and Worker. Run `python3 -m unittest discover -s test` for the CLI. Edit the guide in `site.json` and `src/`, then rebuild `docs/` with `npm run pages`.
+Run `npm test` for the guide and Worker. Run `python3 -m unittest discover -s test` for the CLI. Edit [site.json](site.json) and [src/](src/), then rebuild the guide with `npm run pages`.
 
-[Build and test](guides/build.md) · [All guides](guides/README.md) · [Changelog](CHANGELOG.md) · [Roadmap](guides/roadmap.md)
+[Build and test](guides/build.md) · [Changelog](CHANGELOG.md) · [Roadmap](guides/roadmap.md)
 
-[Current release 1.0.6](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.6) · [Historical release 1.0.3](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.3)
+[Current release 1.0.6](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.6) · [Downloads and earlier versions](downloads/README.md)
 
 ## Support and security
 
@@ -39,4 +43,4 @@ Run `npm test` for the guide and Worker. Run `python3 -m unittest discover -s te
 
 ## Attribution and use
 
-freeforge and its starter templates are maintained by [mdmarinato](https://github.com/mdmarinato) under the [MIT license](LICENSE). Keep the notice when redistributing copies or substantial portions. Your content, third-party assets and hosting services retain their own terms.
+freeforge and its starter templates are maintained by [mdmarinato](https://github.com/mdmarinato) under the [MIT license](LICENSE). [Template reuse and attribution](guides/stack.md#template-license)

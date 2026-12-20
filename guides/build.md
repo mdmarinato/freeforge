@@ -2,6 +2,8 @@
 
 [Home](../README.md) · [Documentation](README.md)
 
+[CLI](../freeforge.py) · [Templates](../templates/) · [Guide content](../site.json) · [Renderer](../src/render.mjs) · [Worker](../src/worker.mjs) · [Tests](../test/)
+
 Use a Git checkout with Node.js 22 or newer, npm and Python 3. Run these commands at the repository root.
 
 ```sh

@@ -12,4 +12,4 @@
 | Preview the guide and test a change | [Build and test](build.md) |
 | Plan a contribution | [Roadmap](roadmap.md) · [Contributing](../.github/CONTRIBUTING.md) |
 
-[Release 1.0.6](../downloads/v1.0.6/README.md) · [Security and privacy](../.github/SECURITY.md)
+[Downloads](../downloads/README.md) · [Security and privacy](../.github/SECURITY.md) · [Template license](stack.md#template-license)
