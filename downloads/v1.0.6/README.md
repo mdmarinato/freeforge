@@ -1,17 +1,17 @@
 # freeforge 1.0.6
 
-**[Download freeforge 1.0.6](https://github.com/mdmarinato/freeforge/releases/download/v1.0.6/freeforge-1.0.6.zip)** · [SHA-256 checksums](https://github.com/mdmarinato/freeforge/releases/download/v1.0.6/SHA256SUMS.txt) · [Install and verify](https://github.com/mdmarinato/freeforge/blob/main/guides/install.md) · [Publish a site](https://github.com/mdmarinato/freeforge/blob/main/guides/publish.md) · [Build and test](https://github.com/mdmarinato/freeforge/blob/main/guides/build.md)
+Create a static site locally with Python. Choose English or Brazilian Portuguese and preview the result before publishing.
 
-## Quick start
+[ZIP](https://github.com/mdmarinato/freeforge/releases/download/v1.0.6/freeforge-1.0.6.zip) · [tar.gz](https://github.com/mdmarinato/freeforge/releases/download/v1.0.6/freeforge-1.0.6.tar.gz) · [SHA-256](https://github.com/mdmarinato/freeforge/releases/download/v1.0.6/SHA256SUMS.txt) · [Install and verify](https://github.com/mdmarinato/freeforge/blob/main/guides/install.md)
 
-1. Check the SHA-256 digest before extracting the package. Open a terminal in the extracted folder and run `python3 freeforge.py` or `py freeforge.py` on Windows. Choose English or Brazilian Portuguese.
-2. For local guide development, run `npm run preview` to rebuild the developer guide before serving it locally.
-3. Check the [public guide](https://freeforge.mdmarinato.workers.dev/), Worker and Oracle tunnel with `python3 scripts/check_live.py`. The hosted monitor runs on a 15-minute schedule.
+## First site
 
-## Hosting and verification
+1. Verify the archive, extract it and open a terminal in the extracted folder.
+2. Run `python3 freeforge.py` or `py freeforge.py` on Windows. Choose **1** after selecting a language.
+3. Edit `sites/<name>/index.html`. Choose **4** to preview, then **5** for [publishing instructions](https://github.com/mdmarinato/freeforge/blob/main/guides/publish.md).
 
-The hosted Worker supports the Circuit2DSP domain and preserves potentiometer settings during analysis and export. Existing deployments need no changes to use the local CLI.
+## Hosting
 
-Release checks covered rendering, project creation, Worker routes and package integrity on Linux.
+The Worker supports the Circuit2DSP domain and preserves potentiometer settings during analysis and export. The local CLI requires no deployment changes. Linux checks covered rendering, project creation, Worker routes and package integrity.
 
-[Tar archive](https://github.com/mdmarinato/freeforge/releases/download/v1.0.6/freeforge-1.0.6.tar.gz) · [Changelog](https://github.com/mdmarinato/freeforge/blob/main/CHANGELOG.md)
+[Public guide](https://freeforge.mdmarinato.workers.dev/) · [Build and test](https://github.com/mdmarinato/freeforge/blob/main/guides/build.md) · [Live checks](https://github.com/mdmarinato/freeforge/blob/main/guides/build.md#public-checks) · [Changelog](https://github.com/mdmarinato/freeforge/blob/main/CHANGELOG.md)

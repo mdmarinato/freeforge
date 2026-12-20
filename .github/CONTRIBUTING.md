@@ -1,5 +1,9 @@
 # Contributing to freeforge
 
+[Developer setup](../guides/build.md) · [CI checks](workflows/check.yml) · [Security reports](SECURITY.md) · [License](../LICENSE)
+
+For documentation changes, stage new files and run `python3 scripts/check_docs.py` and `git diff --cached --check` from the repository root.
+
 Start a focused branch from `main`. Describe the behavior, reproduction steps and testing in the pull request. Keep the CLI prompts in English and Brazilian Portuguese. Use synthetic project names and remove credentials, account details and private paths from examples.
 
 Follow [Build and test](../guides/build.md). Include a regression test for behavior changes. Keep generated workspaces out of Git. Edit the public guide at its source and include the regenerated files under `docs/`. The homepage and guide are deployed separately.
