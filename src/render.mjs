@@ -41,6 +41,13 @@ export function renderSite(site) {
 </head>
 <body>
   <main>
+    <div class="masthead"><strong>freeforge</strong>
+    <nav class="project-links" aria-label="Project links">
+    <a href="https://github.com/mdmarinato/freeforge/blob/main/guides/install.md">Setup</a>
+    <a href="https://github.com/mdmarinato/freeforge/releases/latest">Downloads</a>
+    <a href="https://github.com/mdmarinato/freeforge">Source</a>
+  </nav>
+    </div>
     <header><h1>${title}</h1><p>${description}</p></header>
     ${sections.join('\n    ')}
     <footer>
