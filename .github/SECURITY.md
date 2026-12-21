@@ -11,6 +11,7 @@ If you cannot access the form, [request a private channel](https://github.com/md
 [Verify the package](../guides/install.md#verify-the-download) before running the CLI.
 
 - Keep Cloudflare tokens, tunnel credentials, SSH keys, cookies and recovery codes out of issues, repositories and deployment folders. Revoke exposed credentials at the provider.
+- Remove account IDs, hostnames and terminal history from screenshots before sharing them. Use a sample site for public reports.
 - Inspect the proposed file list before publishing. Anything in a public site directory may be served to visitors.
 - Back up local sites and deployment settings before upgrades. Grant temporary access only to the resources required for the task. See [maintenance access](../guides/maintenance-access.md).
 
