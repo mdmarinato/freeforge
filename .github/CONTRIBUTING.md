@@ -4,9 +4,21 @@
 
 For documentation changes, stage new files and run `python3 scripts/check_docs.py` and `git diff --cached --check` from the repository root.
 
-Start a focused branch from `main`. Describe the behavior, reproduction steps and testing in the pull request. Keep the CLI prompts in English and Brazilian Portuguese. Use synthetic project names and remove credentials, account details and private paths from examples.
+Describe the behavior, reproduction steps and testing in the pull request. Keep the CLI prompts in English and Brazilian Portuguese. Use synthetic project names and remove credentials, account details and private paths from examples.
 
 Follow [Build and test](../guides/build.md). Include a regression test for behavior changes. Keep generated workspaces out of Git. Edit the public guide at its source and include the regenerated files under `docs/`. The homepage and guide are deployed separately.
+
+## Start a development branch
+
+Use a clean checkout. Keep any work in progress on its own branch. Replace `feature/my-change` with a short name for the change.
+
+```sh
+git status --short
+git fetch origin main
+git switch --no-track -c feature/my-change origin/main
+```
+
+Follow the developer setup linked above. Use the repository's `.editorconfig` and keep formatting changes limited to the files you edit. Before opening a pull request, run the relevant tests and check the staged changes with `git diff --cached --check`.
 
 ## Publish a release
 
