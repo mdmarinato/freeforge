@@ -19,6 +19,8 @@ Create an HTML site with Python, preview it locally and publish it on Cloudflare
 2. Press Enter for English or choose **2** for Brazilian Portuguese. Choose **1** to create a site.
 3. Edit `sites/<name>/index.html`, choose **4** to preview it and **5** for publishing instructions.
 
+[![freeforge guide with steps for creating a site, publishing it and adding an optional Oracle VPS](guides/screens/freeforge.png)](https://freeforge.mdmarinato.workers.dev/)
+
 ## Guides
 
 | Task | Guide |
@@ -30,6 +32,8 @@ Create an HTML site with Python, preview it locally and publish it on Cloudflare
 Review the publishing directory before deployment. Keep credentials and private files outside the public site.
 
 ## Development
+
+[Start a development branch](.github/CONTRIBUTING.md#start-a-development-branch) from the latest `main`. Keep generated sites and credentials outside the repository.
 
 Run `npm test` for the guide and Worker. Run `python3 -m unittest discover -s test` for the CLI. Edit [site.json](site.json) and [src/](src/), then rebuild the guide with `npm run pages`.
 
