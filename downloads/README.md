@@ -11,4 +11,6 @@
 
 ## Earlier versions
 
-[1.0.3 source only](v1.0.3/README.md) · [All source tags](https://github.com/mdmarinato/freeforge/tags) · [Changelog](../CHANGELOG.md)
+GitHub provides source snapshots only for these releases. Check the license included in each snapshot before reuse.
+
+[1.0.5](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.5) · [1.0.4](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.4) · [1.0.3](v1.0.3/README.md) · [All source tags](https://github.com/mdmarinato/freeforge/tags) · [Changelog](../CHANGELOG.md)
