@@ -1,6 +1,6 @@
 # freeforge
 
-**[Open guide](https://freeforge.mdmarinato.workers.dev/)** · **[Download ZIP 1.0.7](https://github.com/mdmarinato/freeforge/releases/download/v1.0.7/freeforge-1.0.7.zip)** · [Install and verify](guides/install.md) · [SHA-256](https://github.com/mdmarinato/freeforge/releases/download/v1.0.7/SHA256SUMS.txt)
+**[Open guide](https://freeforge.mdmarinato.workers.dev/)** · **[Download ZIP 1.0.7](https://github.com/mdmarinato/freeforge/releases/download/v1.0.7/freeforge-1.0.7.zip)** · [Release notes](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.7) · [Install and verify](guides/install.md) · [SHA-256](https://github.com/mdmarinato/freeforge/releases/download/v1.0.7/SHA256SUMS.txt)
 
 [![Build and tests](https://github.com/mdmarinato/freeforge/actions/workflows/check.yml/badge.svg?branch=main)](https://github.com/mdmarinato/freeforge/actions/workflows/check.yml)
 [![Latest stable release](https://img.shields.io/github/v/release/mdmarinato/freeforge?label=version)](https://github.com/mdmarinato/freeforge/releases/latest)
