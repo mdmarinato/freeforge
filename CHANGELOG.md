@@ -2,9 +2,13 @@
 
 [Public guide](https://freeforge.mdmarinato.workers.dev/) · [Install and verify](guides/install.md) · [Roadmap](guides/roadmap.md)
 
-## Unreleased
+## 1.0.7 · 2026-12-22
 
-- The Worker marks Circuit2DSP upload responses and gateway failures as non-cacheable. Release and build workflows use pinned GitHub Actions.
+- Generate starter pages, README instructions and the VPS check link in the selected language.
+- Mark Circuit2DSP upload responses and gateway failures as non-cacheable in the bundled Worker.
+- Test the packaged CLI in English and Brazilian Portuguese on Linux, macOS and Windows. Pin release and build actions by commit.
+
+[Release notes](downloads/v1.0.7/README.md) · [Checksums](https://github.com/mdmarinato/freeforge/releases/download/v1.0.7/SHA256SUMS.txt) · [Downloads](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.7)
 
 ## 1.0.6 · 2026-12-15
 

@@ -4,13 +4,13 @@
 
 ## Verify the download
 
-From [release 1.0.6](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.6), save `SHA256SUMS.txt` and either `freeforge-1.0.6.zip` or `freeforge-1.0.6.tar.gz`. The hashes cover the named packages. GitHub generates separate source snapshots.
+From [release 1.0.7](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.7), save `SHA256SUMS.txt` and either `freeforge-1.0.7.zip` or `freeforge-1.0.7.tar.gz`. The hashes cover the named packages. GitHub generates separate source snapshots.
 
 - Linux with GNU coreutils — run `sha256sum --ignore-missing -c SHA256SUMS.txt` and confirm the downloaded filename reports `OK`.
-- macOS — run `shasum -a 256 freeforge-1.0.6.zip`.
-- Windows PowerShell — run `Get-FileHash freeforge-1.0.6.zip -Algorithm SHA256`.
+- macOS — run `shasum -a 256 freeforge-1.0.7.zip`.
+- Windows PowerShell — run `Get-FileHash freeforge-1.0.7.zip -Algorithm SHA256`.
 
-Use the filename you downloaded. Compare its hash with the matching line in the checksum file. Stop if it differs. A [copy of the checksums](../downloads/v1.0.6/SHA256SUMS.txt) is also in the repository.
+Use the filename you downloaded. Compare its hash with the matching line in the checksum file. Stop if it differs. Use the [published manifest](https://github.com/mdmarinato/freeforge/releases/download/v1.0.7/SHA256SUMS.txt) for this version.
 
 ## Start locally
 

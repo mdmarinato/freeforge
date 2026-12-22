@@ -9,9 +9,9 @@ Create an HTML site with Python, preview it locally and publish it on Cloudflare
 
 [Quick start](#quick-start) · [Guides](guides/README.md) · [Developer setup](guides/build.md) · [Contribute](.github/CONTRIBUTING.md) · [Security](.github/SECURITY.md)
 
-**[Open the freeforge guide](https://freeforge.mdmarinato.workers.dev/)** · **[Download freeforge 1.0.6](https://github.com/mdmarinato/freeforge/releases/download/v1.0.6/freeforge-1.0.6.zip)**
+**[Open the freeforge guide](https://freeforge.mdmarinato.workers.dev/)** · **[Download freeforge 1.0.7](https://github.com/mdmarinato/freeforge/releases/download/v1.0.7/freeforge-1.0.7.zip)**
 
-[Install and verify](guides/install.md) · [SHA-256](https://github.com/mdmarinato/freeforge/releases/download/v1.0.6/SHA256SUMS.txt)
+[Install and verify](guides/install.md) · [SHA-256](https://github.com/mdmarinato/freeforge/releases/download/v1.0.7/SHA256SUMS.txt)
 
 ## Quick start
 
@@ -39,7 +39,7 @@ Run `npm test` for the guide and Worker. Run `python3 -m unittest discover -s te
 
 [Build and test](guides/build.md) · [Changelog](CHANGELOG.md) · [Roadmap](guides/roadmap.md)
 
-[Current release 1.0.6](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.6) · [Downloads and earlier versions](downloads/README.md)
+[Current release 1.0.7](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.7) · [Downloads and earlier versions](downloads/README.md)
 
 ## Support and security
 
