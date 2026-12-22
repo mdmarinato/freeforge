@@ -1,0 +1,30 @@
+name: macOS 15 Intel diagnostic
+
+on: workflow_dispatch
+
+permissions:
+  contents: read
+
+jobs:
+  diagnostic:
+    name: Diagnostic package test (macos-15-intel)
+    runs-on: macos-15-intel
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+      - name: Verify actual macOS Intel runner and OS version
+        shell: bash
+        run: |
+          sw_vers
+          uname -m
+          test "$(uname -m)" = x86_64
+          test "$(sw_vers -productVersion | cut -d. -f1)" = "15"
+      - name: Test the extracted archive in both languages
+        shell: bash
+        run: |
+          git archive --format=zip --output=package.zip HEAD
+          python -m zipfile -e package.zip "CLI com espaços"
+          cd "CLI com espaços"
+          python -X utf8 -m unittest discover -s test -p test_package.py
