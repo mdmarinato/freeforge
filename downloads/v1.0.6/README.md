@@ -2,7 +2,9 @@
 
 Create a static site locally with Python. Choose English or Brazilian Portuguese and preview the result before publishing.
 
-[ZIP](https://github.com/mdmarinato/freeforge/releases/download/v1.0.6/freeforge-1.0.6.zip) · [tar.gz](https://github.com/mdmarinato/freeforge/releases/download/v1.0.6/freeforge-1.0.6.tar.gz) · [SHA-256](https://github.com/mdmarinato/freeforge/releases/download/v1.0.6/SHA256SUMS.txt) · [Install and verify](https://github.com/mdmarinato/freeforge/blob/v1.0.6/guides/install.md)
+**Archived release notes.** The original 1.0.6 packaged assets are no longer available. The source tag and the historical checksums remain; those checksums do not verify automatically generated source snapshots. For current packaged downloads, see [stable 1.0.7](https://github.com/mdmarinato/freeforge/releases/tag/v1.0.7).
+
+[Tagged source](https://github.com/mdmarinato/freeforge/tree/v1.0.6) · [Historical SHA-256](SHA256SUMS.txt) · [Install and verify](https://github.com/mdmarinato/freeforge/blob/v1.0.6/guides/install.md)
 
 ## First site
 
