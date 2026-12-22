@@ -18,6 +18,14 @@ Extract the archive into a writable location. Keep the folder intact so Python c
 
 Press Enter for English or **2** for Brazilian Portuguese. Choose **1** to create a site, **4** to preview it or **0** to exit. No hosting account is needed for a local preview.
 
+### Create your first site
+
+1. Run the command above, press Enter for English, choose **1**, and enter `hello` as the folder name. Use a name that does not already exist.
+2. The tool prints the path to `sites/hello/index.html` and creates `README.md` and `LICENSE` in the same folder.
+3. Choose **4** and select `hello`. The starter page opens with the title **My first website**. No hosting account or upload is needed to preview it.
+
+When the site is ready, follow the [publishing guide](publish.md) for Cloudflare Pages or GitHub Pages.
+
 ## Upgrade an existing workspace
 
 Keep a backup of `sites/`, `stacks/` and `.freeforge/`. Extract the new version into a separate directory. To reuse existing projects, start the new script by absolute path from your original working directory. Confirm **2** lists your sites before publishing.
