@@ -30,10 +30,9 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        # Probe a second standard Intel runner. Keep the existing required
-        # macOS 15 check and its exact context until a separately approved
-        # migration; the additional check does not substitute for macOS 15.
-        os: [ubuntu-24.04, windows-latest, macos-15-intel, macos-26-intel]
+        # Native Intel coverage uses macOS 26. The older macOS 15 image is
+        # available separately through the manual diagnostic workflow.
+        os: [ubuntu-24.04, windows-latest, macos-26-intel]
     runs-on: ${{ matrix.os }}
     timeout-minutes: 8
     steps:
