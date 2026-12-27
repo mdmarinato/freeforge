@@ -125,3 +125,43 @@ class Publishing(unittest.TestCase):
                         freeforge.check_deployment(page, url, lambda pt, en: en)
                 self.assertIn(expected, output.getvalue())
                 self.assertEqual(fetch.call_args_list, [call(url, timeout=15), call(asset_url, timeout=15)])
+
+    def test_check_responsive_images_and_video_poster(self):
+        page = self.folder / "index.html"
+        html = (b'<picture><source srcset="wide.webp 800w,large.webp 1600w">'
+                b'<img src="small.jpg" srcset="small.jpg, retina.jpg?v=2 2x"></picture>'
+                b'<video src="clip.mp4" poster="cover.jpg"></video>')
+        page.write_bytes(html)
+        url = "https://example.github.io/garden/"
+        sources = ("wide.webp", "large.webp", "small.jpg", "retina.jpg?v=2", "clip.mp4", "cover.jpg")
+        for source in sources:
+            (self.folder / source.split("?")[0]).write_bytes(b"expected")
+
+        class Response(io.BytesIO):
+            status = 200
+
+            def geturl(self):
+                return url
+
+        for missing in (None, "large.webp", "retina.jpg?v=2", "cover.jpg"):
+            with self.subTest(missing=missing):
+                replies = [Response(html)] + [
+                    Response(b"old" if source == missing else b"expected") for source in sources
+                ]
+                with patch("freeforge.urlopen", side_effect=replies) as fetch:
+                    with redirect_stdout(io.StringIO()) as output:
+                        freeforge.check_deployment(page, url, lambda pt, en: en)
+                self.assertEqual(fetch.call_args_list, [call(url + s, timeout=15) for s in ("", *sources)])
+                self.assertEqual("Published HTML" in output.getvalue(), missing is None)
+                if missing:
+                    self.assertIn("Missing or different asset " + missing, output.getvalue())
+
+    def test_srcset_ignores_inline_and_external_images_without_splitting_url_commas(self):
+        html = (b'<img srcset="data:image/png;base64,AAAA 1x, //cdn.example/a.jpg 2x, '
+                b'https://example.org/b.jpg 3x, local,4.jpg 4x">')
+        with patch("freeforge.urlopen") as fetch:
+            with redirect_stdout(io.StringIO()) as output:
+                self.assertFalse(freeforge.check_assets(self.folder / "index.html", html,
+                                                        "https://example.org/", lambda pt, en: en))
+            fetch.assert_not_called()
+        self.assertEqual(output.getvalue().strip(), "Missing or different asset local,4.jpg")

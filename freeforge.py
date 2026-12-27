@@ -124,6 +124,22 @@ def published_site(page, tr):
     check_deployment(page, url, tr)
 
 
+def srcset_urls(value):
+    """Read URLs before optional width or density descriptors."""
+    # Commas can occur inside URLs, including inline data images.
+    token = re.compile(r"[^,\s]\S*", re.ASCII)
+    pos = 0
+    while match := token.search(value, pos):
+        url = match.group()
+        yield url.rstrip(",")
+        pos = match.end()
+        if not url.endswith(","):
+            comma = value.find(",", pos)
+            if comma == -1:
+                break
+            pos = comma + 1
+
+
 class PageAssets(HTMLParser):
     def __init__(self):
         super().__init__()
@@ -141,6 +157,11 @@ class PageAssets(HTMLParser):
             return
         if source and source.strip():
             self.sources[source.strip()] = None
+        if tag in ("img", "source") and attributes.get("srcset"):
+            for url in srcset_urls(attributes["srcset"]):
+                self.sources[url] = None
+        if tag == "video" and (poster := (attributes.get("poster") or "").strip()):
+            self.sources[poster] = None
 
 
 def check_assets(page, html, public_url, tr):
