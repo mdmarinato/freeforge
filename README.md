@@ -1,4 +1,4 @@
-# Freeforge
+# freeforge
 
 A free toolkit for building, testing and publishing static websites and lightweight web applications — with free hosting options and optional VPS deployment.
 
