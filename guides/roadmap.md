@@ -2,7 +2,7 @@
 
 [Documentation](README.md) · [Changelog](../CHANGELOG.md)
 
-## Available in 1.0.7
+## Available in 1.0.8
 
 - Create, edit and preview a static site in English or Brazilian Portuguese. Check HTML and linked assets after [publishing](publish.md).
 - Generate an optional [Oracle VPS stack](stack.md) and check the public guide, Worker and tunnel independently.

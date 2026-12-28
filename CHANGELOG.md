@@ -2,6 +2,11 @@
 
 [Public guide](https://freeforge.mdmarinato.workers.dev/) · [Install and verify](guides/install.md) · [Roadmap](guides/roadmap.md)
 
+## 1.0.8 · 2026-12-28
+
+- Verify responsive image candidates and video posters during post-publish checks.
+- Forward the selected part recognition mode on both Circuit2DSP Studio routes.
+
 ## 1.0.7 · 2026-12-22
 
 - Generate starter pages, README instructions and the VPS check link in the selected language.
