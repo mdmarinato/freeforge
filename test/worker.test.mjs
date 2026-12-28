@@ -130,3 +130,25 @@ test('Studio upload responses stay private on both routes, including errors', as
     }
   }
 });
+
+test('both Studio routes preserve the selected part type for crop recognition', async t => {
+  const upstream = t.mock.method(globalThis, 'fetch', async () => new Response('[]'));
+  const env = { CIRCUIT_ORIGIN: 'https://origin.example.org' };
+  for (const base of ['https://circuit2dsp.mdmarinato.dpdns.org', 'https://example.org/circuit2vult']) {
+    for (const mode of ['bands', 'chip', 'smd', 'capacitor']) {
+      const request = new Request(base + '/stock-part', {
+        method: 'POST',
+        headers: { 'Content-Type': 'image/png', 'X-Part-Type': mode, Cookie: 'local=only' },
+        body: 'crop',
+      });
+      const response = await worker.fetch(request, env);
+      const [url, options] = upstream.mock.calls.at(-1).arguments;
+      assert.equal(url.pathname, '/circuit2vult/stock-part');
+      assert.equal(options.body, request.body);
+      assert.equal(options.headers.get('X-Part-Type'), mode);
+      assert.equal(options.headers.get('Content-Type'), 'image/png');
+      assert.equal(options.headers.has('Cookie'), false);
+      assert.equal(response.headers.get('Cache-Control'), 'no-store');
+    }
+  }
+});
