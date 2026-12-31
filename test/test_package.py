@@ -27,6 +27,8 @@ class Package(unittest.TestCase):
             site = root / "sites/jardim"
             self.assertIn("Abra index.html", (site / "README.md").read_text(encoding="utf-8"))
             self.assertIn("Verificar VPS", (root / "stacks/teste/public/index.html").read_text(encoding="utf-8"))
+            self.assertTrue((site / '.gitignore').exists())
+            self.assertIn('Configuração', (root / 'stacks/teste/README.md').read_text(encoding='utf-8'))
             handler = partial(SimpleHTTPRequestHandler, directory=str(site))
             with ThreadingHTTPServer(("127.0.0.1", 0), handler) as server:
                 thread = threading.Thread(target=server.serve_forever, daemon=True)

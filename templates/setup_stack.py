@@ -54,7 +54,7 @@ def main():
                 temp = config.with_suffix(".tmp")
                 temp.write_text(json.dumps(settings, indent=2) + "\n", encoding="utf-8")
                 temp.replace(config)
-                print(tr("Worker configurado. Na pasta do projeto, rode npx wrangler deploy.", "Worker configured. Run npx wrangler deploy in the project folder."))
+                print(tr("Worker configurado. Na pasta do projeto, rode npx wrangler@4.177.0 deploy.", "Worker configured. Run npx wrangler@4.177.0 deploy in the project folder."))
             elif choice == "3":
                 check_health(endpoint("/oracle-health", tr), tr)
             else:

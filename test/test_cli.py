@@ -56,7 +56,7 @@ class FreeforgeCLI(unittest.TestCase):
         self.assertTrue((stack / "backend/freeforge-health.service").is_file())
         self.assertTrue((stack / "setup_stack.py").is_file())
         guide = (stack / "README.md").read_text(encoding="utf-8")
-        self.assertIn("Connect your existing site (garden)", guide)
+        self.assertIn("Conecte seu site existente (garden)", guide)
 
 
 class Publishing(unittest.TestCase):
@@ -76,6 +76,8 @@ class Publishing(unittest.TestCase):
         def mock_remote(args, **kwargs):
             if args[0] == "gh" or args[:2] == ("git", "push"):
                 return subprocess.CompletedProcess(args, 0, stdout="tester\n")
+            if args[:6] == ("git", "remote", "get-url", "--push", "--all", "origin"):
+                return subprocess.CompletedProcess(args, 0, stdout="https://github.com/tester/garden\n")
             if args[:2] == ("git", "commit"):
                 args = ("git", "-c", "user.name=Test", "-c", "user.email=test@example.com", *args[1:])
             return run(args, **kwargs)
@@ -120,11 +122,12 @@ class Publishing(unittest.TestCase):
         ]
         for asset, expected in cases:
             with self.subTest(expected=expected):
-                with patch("freeforge.urlopen", side_effect=[Response(html), asset]) as fetch:
+                with patch("freeforge.open_deployment", return_value=Response(html)) as fetch, patch("freeforge.open_asset", side_effect=[asset]) as asset_fetch:
                     with redirect_stdout(io.StringIO()) as output:
                         freeforge.check_deployment(page, url, lambda pt, en: en)
                 self.assertIn(expected, output.getvalue())
-                self.assertEqual(fetch.call_args_list, [call(url, timeout=15), call(asset_url, timeout=15)])
+                self.assertEqual(fetch.call_args_list, [call(url, timeout=15)])
+                self.assertEqual(asset_fetch.call_args_list, [call(asset_url, timeout=15)])
 
     def test_check_responsive_images_and_video_poster(self):
         page = self.folder / "index.html"
@@ -148,10 +151,11 @@ class Publishing(unittest.TestCase):
                 replies = [Response(html)] + [
                     Response(b"old" if source == missing else b"expected") for source in sources
                 ]
-                with patch("freeforge.urlopen", side_effect=replies) as fetch:
+                with patch("freeforge.open_deployment", return_value=replies[0]) as fetch, patch("freeforge.open_asset", side_effect=replies[1:]) as asset_fetch:
                     with redirect_stdout(io.StringIO()) as output:
                         freeforge.check_deployment(page, url, lambda pt, en: en)
-                self.assertEqual(fetch.call_args_list, [call(url + s, timeout=15) for s in ("", *sources)])
+                self.assertEqual(fetch.call_args_list, [call(url, timeout=15)])
+                self.assertEqual(asset_fetch.call_args_list, [call(url + s, timeout=15) for s in sources])
                 self.assertEqual("Published HTML" in output.getvalue(), missing is None)
                 if missing:
                     self.assertIn("Missing or different asset " + missing, output.getvalue())
@@ -159,9 +163,10 @@ class Publishing(unittest.TestCase):
     def test_srcset_ignores_inline_and_external_images_without_splitting_url_commas(self):
         html = (b'<img srcset="data:image/png;base64,AAAA 1x, //cdn.example/a.jpg 2x, '
                 b'https://example.org/b.jpg 3x, local,4.jpg 4x">')
-        with patch("freeforge.urlopen") as fetch:
+        with patch("freeforge.open_asset") as fetch:
             with redirect_stdout(io.StringIO()) as output:
                 self.assertFalse(freeforge.check_assets(self.folder / "index.html", html,
                                                         "https://example.org/", lambda pt, en: en))
             fetch.assert_not_called()
-        self.assertEqual(output.getvalue().strip(), "Missing or different asset local,4.jpg")
+        self.assertIn("Missing or different asset local,4.jpg", output.getvalue())
+        self.assertIn("Checked: 0; skipped: 3; failed: 1", output.getvalue())

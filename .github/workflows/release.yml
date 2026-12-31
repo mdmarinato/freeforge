@@ -2,33 +2,103 @@ name: Publish release
 on:
   push:
     tags: ['v*']
+  workflow_dispatch:
+    inputs:
+      release_tag:
+        description: Version tag matching package.json (vX.Y.Z)
+        type: string
+        required: true
+      expected_sha:
+        description: Full commit SHA of main to test and release
+        type: string
+        required: true
 
 permissions:
   contents: read
 
 jobs:
+  validate:
+    runs-on: ubuntu-24.04
+    outputs:
+      source_ref: ${{ steps.verify.outputs.source_ref }}
+      release_tag: ${{ steps.verify.outputs.release_tag }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          ref: ${{ inputs.expected_sha || github.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify release request and source revision
+        id: verify
+        env:
+          REQUESTED_SHA: ${{ inputs.expected_sha || github.sha }}
+          REQUESTED_TAG: ${{ inputs.release_tag || github.ref_name }}
+          EVENT_NAME: ${{ github.event_name }}
+          EVENT_REF: ${{ github.ref }}
+          EVENT_SHA: ${{ github.sha }}
+        run: |
+          [[ "$REQUESTED_SHA" =~ ^[0-9a-f]{40}$ ]]
+          [[ "$REQUESTED_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+          test "$(git rev-parse HEAD)" = "$REQUESTED_SHA"
+          git merge-base --is-ancestor HEAD origin/main
+          test "$REQUESTED_TAG" = "v$(python3 -c 'import json; print(json.load(open("package.json"))["version"])')"
+          if [ "$EVENT_NAME" = workflow_dispatch ]; then
+            test "$EVENT_REF" = refs/heads/main
+            test "$REQUESTED_SHA" = "$EVENT_SHA"
+          else
+            test "$EVENT_REF" = "refs/tags/$REQUESTED_TAG"
+          fi
+          echo "source_ref=$REQUESTED_SHA" >> "$GITHUB_OUTPUT"
+          echo "release_tag=$REQUESTED_TAG" >> "$GITHUB_OUTPUT"
   checks:
+    needs: validate
     uses: ./.github/workflows/check.yml
+    with:
+      source_ref: ${{ needs.validate.outputs.source_ref }}
   publish:
-    needs: checks
+    needs: [validate, checks]
     runs-on: ubuntu-24.04
     permissions:
       contents: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
+          ref: ${{ needs.validate.outputs.source_ref }}
           fetch-depth: 0
           persist-credentials: false
-      - name: Verify tag and package the tested revision
+      - name: Verify and package the tested revision
+        env:
+          TESTED_SHA: ${{ needs.validate.outputs.source_ref }}
+          RELEASE_TAG: ${{ needs.validate.outputs.release_tag }}
         run: |
+          test "$(git rev-parse HEAD)" = "$TESTED_SHA"
           git merge-base --is-ancestor HEAD origin/main
-          test "$GITHUB_REF_NAME" = "v$(python3 -c 'import json; print(json.load(open("package.json"))["version"])')"
+          test "$RELEASE_TAG" = "v$(python3 -c 'import json; print(json.load(open("package.json"))["version"])')"
           bash scripts/package.sh release
       - name: Publish packages and checksums
         env:
           GH_TOKEN: ${{ github.token }}
+          EVENT_NAME: ${{ github.event_name }}
+          TESTED_SHA: ${{ needs.validate.outputs.source_ref }}
+          RELEASE_TAG: ${{ needs.validate.outputs.release_tag }}
         run: |
-          notes="downloads/$GITHUB_REF_NAME/README.md"
+          notes="downloads/$RELEASE_TAG/README.md"
           test -s "$notes"
-          gh release create "$GITHUB_REF_NAME" release/* --verify-tag \
-            --title "freeforge ${GITHUB_REF_NAME#v}" --notes-file "$notes"
+          if [ "$EVENT_NAME" = workflow_dispatch ]; then
+            # Do not reuse a pre-existing tag that may point elsewhere.
+            if git show-ref --verify --quiet "refs/tags/$RELEASE_TAG"; then
+              echo "Tag already exists; release through the tag workflow instead." >&2
+              exit 1
+            fi
+            # The refs API atomically rejects an existing tag. A workflow-token tag
+            # does not trigger another push-tag workflow.
+            gh api --method POST "repos/$GITHUB_REPOSITORY/git/refs" \
+              -f "ref=refs/tags/$RELEASE_TAG" -f "sha=$TESTED_SHA" \
+              --jq '.object.sha' | grep -Fx "$TESTED_SHA"
+            gh release create "$RELEASE_TAG" release/* --verify-tag \
+              --title "freeforge ${RELEASE_TAG#v}" --notes-file "$notes"
+          else
+            test "$(git rev-parse "$RELEASE_TAG^{commit}")" = "$TESTED_SHA"
+            gh release create "$RELEASE_TAG" release/* --verify-tag \
+              --title "freeforge ${RELEASE_TAG#v}" --notes-file "$notes"
+          fi
