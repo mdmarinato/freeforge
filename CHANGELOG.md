@@ -2,6 +2,14 @@
 
 [Public guide](https://freeforge.mdmarinato.workers.dev/) · [Install and verify](guides/install.md) · [Roadmap](guides/roadmap.md)
 
+## 1.0.9 · 2026-12-30
+
+- Prevent publication of common credential files and suspicious content in working files, the Git index and reachable history; add a separate reviewed Direct Upload export.
+- Add local HTTP preview with loopback-only binding, private path protections and explicit shutdown, plus a dependency diagnostic.
+- Recover from invalid deployment metadata and resolve relative asset checks using HTML base URLs; report checked/skipped/failed counts and restrict verification to public HTTPS targets.
+- Generate standalone VPS health workers and localized setup guides without personal proxy routes; document a pinned Wrangler dry run.
+- Extend isolated regression tests for publication, previews, templates and health routing.
+
 ## 1.0.8 · 2026-12-28
 
 - Verify responsive image candidates and video posters during post-publish checks.

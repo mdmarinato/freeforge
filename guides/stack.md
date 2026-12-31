@@ -72,8 +72,9 @@ cloudflared tunnel --url http://127.0.0.1:8000
 From the generated folder, run `python3 setup_stack.py`. Choose **2** and paste the tunnel URL. A successful test saves ORACLE_HEALTH_URL in wrangler.jsonc. Choose **0**. With Node.js 22 or later and a Workers Free account, run the following commands and authorize the login in your browser. [Node.js](https://nodejs.org/en/download) · [Workers dashboard](https://dash.cloudflare.com/?to=/:account/workers-and-pages) · [Plan limits](https://developers.cloudflare.com/workers/platform/limits/)
 
 ```sh
-npx wrangler login
-npx wrangler deploy
+npx wrangler@4.177.0 login
+npx wrangler@4.177.0 deploy --dry-run
+npx wrangler@4.177.0 deploy
 ```
 
 Open the published workers.dev URL and click **Check VPS**, or choose **3** in setup_stack.py and enter the Worker URL. Expect freeforge-ok. For a 502, repeat check **1** on the VM and **2** on your computer. If the tunnel URL changed, deploy again before repeating check **3**.

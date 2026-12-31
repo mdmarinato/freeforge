@@ -21,4 +21,4 @@ diff -qr "$work/zip" "$work/tar"
 cd "$work/zip/$name"
 printf '1\n0\n' | python3 freeforge.py | grep -F 'Create HTML site'
 printf '2\n0\n' | python3 freeforge.py | grep -F 'Criar site HTML'
-python3 -m unittest discover -s test -p 'test_cli.py'
+python3 -m unittest discover -s test -p 'test_*.py'
